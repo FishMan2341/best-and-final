@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import threading
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
@@ -219,20 +220,14 @@ def _struct(b, i):
             raise ValueError(f"thrift type {t}")
 
 
-MAGIC = b"\x28\xb5\x2f\xfd"  # start of a zstd frame
-
-
-def _values(page):
-    """Byte-array values of one decompressed plain data page. Version 1 pages start with levels, version 2 do not."""
-    for p in (0, 4 + int.from_bytes(page[:4], "little")):
-        out = []
-        while p + 4 <= len(page):
-            n = int.from_bytes(page[p : p + 4], "little")
-            out.append(page[p + 4 : p + 4 + n])
-            p += 4 + n
-        if p == len(page):
-            return out
-    return []
+def _values(page, n):
+    """The `n` byte-array values of a decompressed plain page. A version 1 page has one more item first: its levels."""
+    out, p = [], 0
+    while p + 4 <= len(page):
+        k = int.from_bytes(page[p : p + 4], "little")
+        out.append(page[p + 4 : p + 4 + k])
+        p += 4 + k
+    return out[-n:] if p == len(page) else []
 
 
 def _from_dictionary(rf, a, b, wanted, step=750000):
@@ -264,25 +259,6 @@ def _from_dictionary(rf, a, b, wanted, step=750000):
         out += dc.decompress(buf)
 
 
-STEM = re.compile(rb"\*\*(\d{10}-\d\d-\d{6})")
-
-
-def _scan_plain(buf):
-    """Yield (offset, accession, text) for each filing in raw bytes that hold whole or cut plain pages."""
-    i = buf.find(MAGIC)
-    while i >= 0:
-        try:
-            d = zstandard.ZstdDecompressor().decompressobj()
-            page = d.decompress(buf[i:])
-            rows = _values(page) if d.eof else []
-        except zstandard.ZstdError:
-            rows = []
-        for v in rows:
-            m = STEM.search(v[:600])
-            yield i, m.group(1).decode() if m else "", v
-        i = buf.find(MAGIC, i + 4)
-
-
 def probe(rf, md, g):
     """How many rows of the text column sit in the dictionary page, and where the plain pages start."""
     rg = md.row_group(g)
@@ -307,36 +283,29 @@ def cost(p, sizes, r):
     a, b, d0, n_dict, plain = p
     if r < n_dict:
         return (d0 - a) * sum(sizes[: r + 1]) / max(1, sum(sizes[:n_dict]))
-    return 300000 + (b - plain) * sizes[r] / max(1, sum(sizes[n_dict:]))
+    return 200000 + (b - plain) * sizes[r] / max(1, sum(sizes[n_dict:]))
 
 
 def one_text(rf, p, ids, sizes, acc):
     """The text of one filing, reading as little as possible."""
     a, b, d0, n_dict, plain = p
-    order = {s[:20]: i for i, s in enumerate(ids)}
-    r = order[acc]
+    r = next(i for i, s in enumerate(ids) if s.startswith(acc))
     if r < n_dict:
         return next((v for _, v in _from_dictionary(rf, a, d0, {acc})), None)
-    per_char = (b - plain) / max(1, sum(sizes[n_dict:]))
-    start = plain + per_char * sum(sizes[n_dict:r])
-    lo, hi = int(max(plain, start - 150000)), int(min(b, start + per_char * sizes[r] + 150000))
-    buf = rf.get(lo, hi)
-    while True:
-        seen = [(order[k], v) for _, k, v in _scan_plain(buf) if k in order]
-        for i, v in seen:
-            if i == r and len(v) >= 0.9 * sizes[r]:
-                return v
-        first, last = (seen[0][0], seen[-1][0]) if seen else (r, r)
-        back = lo > plain and (not seen or first >= r)
-        fwd = hi < b and (not seen or last <= r)
-        if not back and not fwd:
-            return None
-        if back:
-            n = int(max(plain, lo - 200000 - 1.2 * per_char * sum(sizes[r : first + 1])))
-            buf, lo = rf.get(n, lo) + buf, n
-        if fwd:
-            n = int(min(b, hi + 200000 + 1.2 * per_char * sum(sizes[last : r + 1])))
-            buf, hi = buf + rf.get(hi, n), n
+    pos, row = plain, n_dict
+    while pos < b:  # hop from page header to page header; each one says how many rows and bytes follow
+        h, j = _struct(rf.get(pos, min(b, pos + 200)), 0)
+        v2 = 8 in h
+        n = h[8 if v2 else 5][1]
+        if r < row + n:
+            page = rf.get(pos + j, pos + j + h[3])
+            if v2:  # levels come first and are not compressed
+                page = page[h[8].get(5, 0) + h[8].get(6, 0) :]
+            rows = _values(zstandard.ZstdDecompressor().decompressobj().decompress(page), n)
+            v = rows[r - row] if len(rows) == n else b""
+            return v if acc.encode() in v[:600] else None
+        pos, row = pos + j + h[3], row + n
+    return None
 
 
 def own_dead_lock(lock, name):
@@ -424,7 +393,7 @@ def run(deals, out, cache, cap_mb, lock, seed=5):
             return plan_file(*item, cache)
         except Exception as e:
             count["unplanned" if isinstance(e, TurnOver) else "error"] += 1
-            print("not located yet", item[0], repr(e)[:120], flush=True)
+            print("not located yet", item[0], traceback.format_exc()[-700:], flush=True)
             return []
 
     remotes = {}
