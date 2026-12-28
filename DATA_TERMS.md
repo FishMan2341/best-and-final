@@ -20,7 +20,7 @@ Read on 2026-12-28. This is a careful reading, not legal advice.
 
 ## Quotes: none for now
 
-No quote is published. If one is wanted later, take it from the SEC:
+No quote is published. Early commits contain short excerpts from public SEC filings; they were read through the mirrors named above and not checked against sec.gov. If one is wanted later, take it from the SEC:
 
 - **Every quote shown in the game or a post.** The claims were read in the mirrors' converted text. Open each sec.gov link, copy the words from the
   filing itself, and cite the filing. That gives an accurate quote and removes any reliance on the mirrors' terms. It matters most for 2016-2021 quotes.

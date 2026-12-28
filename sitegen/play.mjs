@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { open, serve } from "./browser.mjs";
 
 const [dir, part] = process.argv.slice(2);
-const s = await serve(fileURLToPath(new URL("../site", import.meta.url)));
+// set SITE_URL to test a published copy instead of the local files
+const s = process.env.SITE_URL ? { url: process.env.SITE_URL, close() {} } : await serve(fileURLToPath(new URL("../site", import.meta.url)));
 const p = await open("play-" + part);
 const bad = [];
 const ok = (v, what) => v || bad.push(what);

@@ -67,12 +67,12 @@ body::before{display:none}
 <div id="s1">
 <p class="hd" id="h1a">Roche called {{usd(SPARK['price_then'])}} a share its final price for Spark</p>
 <p class="hd" id="h1b">The same day, it offered {{usd(SPARK['next_higher_price'])}}</p>
-<b class="price" id="p1" style="--s:158px;left:54px;top:904px">{{usd(SPARK['price_then'])}}</b>
-<b class="price" id="p2" style="--s:158px;left:536px">{{usd(SPARK['next_higher_price'])}}</b>
+<b class="price" id="p1" style="--s:138px;left:55px;top:923px">{{usd(SPARK['price_then'])}}</b>
+<b class="price" id="p2" style="--s:138px;left:555px">{{usd(SPARK['next_higher_price'])}}</b>
 <i class="block" id="b1"></i>
 <i class="line" id="l1" style="top:1060px"></i>
 <p class="lab" style="left:60px;top:1100px;font-size:34px"><b>Called best and final</b>{{day(SPARK['date'])}}</p>
-<p class="lab" id="lab2" style="left:542px;top:1100px;font-size:34px"><b>Offered and signed</b>{{more(SPARK['price_then'], SPARK['next_higher_price'])}}</p>
+<p class="lab" id="lab2" style="left:560px;top:1100px;font-size:34px"><b>Offered and signed</b>{{more(SPARK['price_then'], SPARK['next_higher_price'])}}</p>
 </div>
 <div id="s2" class="white">
 <p class="hd" id="h2a">How often is a final price raised later?</p>
@@ -86,7 +86,7 @@ body::before{display:none}
 <p class="hd">Most raises are small. The median first step was {{round(100 * R['first_step']['dollars']['median'])}} cents, or {{plain(R['first_step']['percent']['median'])}}%.</p>
 <i class="block" id="b3"></i>
 <i class="line" style="top:1060px"></i>
-<p class="lab" style="left:542px;top:1100px;font-size:34px"><b>{{plain(R['first_step']['percent']['median'])}}% more</b>on the same scale</p>
+<p class="lab" style="left:560px;top:1100px;font-size:34px"><b>{{plain(R['first_step']['percent']['median'])}}% more</b>on the same scale</p>
 <p class="lab" style="left:60px;top:1100px;font-size:34px"><b>Price called final</b></p>
 </div>
 <div class="end" id="end"><span class="wm">Best and <span>Final</span></span><span>Data: SEC EDGAR</span></div>
@@ -106,8 +106,8 @@ function seek(t) {
   $("h1a").style.opacity = 1 - ramp(t, 2.5, 2.8);
   $("h1b").style.opacity = ramp(t, 2.8, 3.1);
   const h = STEP * UNIT * rise, top = (BASE - h) * (1 - flood), bottom = BASE + (1350 - BASE) * flood;
-  Object.assign($("b1").style, { left: px(542 * (1 - flood)), right: "0px", top: px(top), height: px(rise ? bottom - top : 0), zIndex: flood ? 5 : 0 });
-  $("p2").style.top = px(BASE - 156 - h);
+  Object.assign($("b1").style, { left: px(560 * (1 - flood)), right: px(60 * (1 - flood)), top: px(top), height: px(rise ? bottom - top : 0), zIndex: flood ? 5 : 0 });
+  $("p2").style.top = px(BASE - 137 - h);
   $("p2").style.opacity = $("lab2").style.opacity = ramp(t, 2.9, 3.2);
   $("s1").style.display = t < 7 ? "block" : "none";
   const two = t >= 7 && t < 12.5;
@@ -122,7 +122,7 @@ function seek(t) {
   $("h2b").style.opacity = $("c2b").style.opacity = ramp(t, 8.55, 8.8);
   $("s3").style.display = t >= 11.8 ? "block" : "none";
   const h3 = SMALL * UNIT;
-  Object.assign($("b3").style, { right: "0px", left: px(542 * drain), top: px((BASE - h3) * drain), height: px((BASE - (BASE - h3) * drain) + (1350 - BASE) * (1 - drain)) });
+  Object.assign($("b3").style, { right: px(60 * drain), left: px(560 * drain), top: px((BASE - h3) * drain), height: px((BASE - (BASE - h3) * drain) + (1350 - BASE) * (1 - drain)) });
   $("s3").querySelector(".hd").style.opacity = ramp(t, 12.4, 12.8);
   document.querySelectorAll("#s3 .lab, #s3 .line").forEach((n) => (n.style.opacity = ramp(t, 12.2, 12.6)));
   $("end").style.color = (t >= 6.75 && t < 12.15) ? "#fff" : "";
