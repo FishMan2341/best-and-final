@@ -1,0 +1,36 @@
+{
+ "deals_listed": 667,
+ "read": 378,
+ "skipped": 245,
+ "not_in_copy": 44,
+ "by_year": [
+  {
+   "year": 2022,
+   "listed": 222,
+   "read": 137,
+   "not_in_copy": 1,
+   "skipped": 84
+  },
+  {
+   "year": 2023,
+   "listed": 213,
+   "read": 85,
+   "not_in_copy": 42,
+   "skipped": 86
+  },
+  {
+   "year": 2024,
+   "listed": 232,
+   "read": 156,
+   "not_in_copy": 1,
+   "skipped": 75
+  }
+ ],
+ "skipped_likely_stock_deals": 136,
+ "skipped_other": 109,
+ "with_readable_diary": 334,
+ "all_cash": 180,
+ "why_some_were_skipped": "We stopped at a download limit. Likely stock deals were put last on purpose. The other 109 were mostly missed because of a bug in our downloader, while filings that cost more to fetch were read.",
+ "gaps": "No filing from January to March 2023 was in the copy we used. May 2023 was mostly missed (4 of 21 read).",
+ "does_it_matter": "The filings we read differ from the rest by year, but not clearly by form type, size or company age. Weighting the years back to their true mix gives about 25%."
+}

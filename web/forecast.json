@@ -1,0 +1,110 @@
+{
+ "show_on_site": false,
+ "why": "On the main test the model does not clearly beat a simple rule (round number, days, and whether the buyer has said final). It also only works for a buyer already known to win. Show the simple table in summary.json instead.",
+ "original_marks": "The original forecast tests, S1 and S2, passed with a leak in them: some offers were marked final because of something the buyer said on a later day.",
+ "unit": "AUC: 0.5 is a coin flip, 1.0 is perfect. Each list is value, low, high (95%).",
+ "cleaned_offers_main_test": {
+  "offers": 423,
+  "original_with_leak": {
+   "baseline": [
+    0.707,
+    0.666,
+    0.751
+   ],
+   "model": [
+    0.812,
+    0.777,
+    0.851
+   ],
+   "gain": [
+    0.105,
+    0.068,
+    0.142
+   ]
+  },
+  "corrected": {
+   "baseline": [
+    0.707,
+    0.666,
+    0.751
+   ],
+   "simple_rule": [
+    0.746,
+    0.704,
+    0.79
+   ],
+   "model": [
+    0.775,
+    0.737,
+    0.817
+   ],
+   "logistic": [
+    0.778,
+    0.737,
+    0.821
+   ],
+   "model_minus_baseline": [
+    0.068,
+    0.033,
+    0.102
+   ],
+   "model_minus_simple_rule": [
+    0.03,
+    -0.003,
+    0.062
+   ]
+  }
+ },
+ "uncleaned_offers": {
+  "offers": 679,
+  "original_with_leak": {
+   "baseline": [
+    0.628,
+    0.591,
+    0.67
+   ],
+   "model": [
+    0.747,
+    0.713,
+    0.786
+   ],
+   "gain": [
+    0.119,
+    0.086,
+    0.151
+   ]
+  },
+  "corrected": {
+   "baseline": [
+    0.628,
+    0.591,
+    0.67
+   ],
+   "simple_rule": [
+    0.645,
+    0.606,
+    0.686
+   ],
+   "model": [
+    0.725,
+    0.689,
+    0.762
+   ],
+   "logistic": [
+    0.733,
+    0.696,
+    0.77
+   ],
+   "model_minus_baseline": [
+    0.096,
+    0.065,
+    0.126
+   ],
+   "model_minus_simple_rule": [
+    0.08,
+    0.049,
+    0.109
+   ]
+  }
+ }
+}

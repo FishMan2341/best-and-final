@@ -1,0 +1,141 @@
+{
+ "status": "POST-TEST: other ways to count, chosen after the locked test was scored",
+ "main_signed": {
+  "raised": 26,
+  "claims": 110,
+  "deals": 92,
+  "rate": 0.23636363636363636,
+  "low": 0.1470231296402056,
+  "high": 0.32456140350877194
+ },
+ "main_all_bidders": {
+  "raised": 28,
+  "claims": 140,
+  "deals": 101,
+  "rate": 0.2,
+  "low": 0.1259259259259259,
+  "high": 0.27892406962785105
+ },
+ "corrected_signed": {
+  "raised": 26,
+  "claims": 109,
+  "deals": 91,
+  "rate": 0.23853211009174313,
+  "low": 0.15147727272727274,
+  "high": 0.325
+ },
+ "corrected_all_bidders": {
+  "raised": 28,
+  "claims": 137,
+  "deals": 99,
+  "rate": 0.20437956204379562,
+  "low": 0.12318840579710146,
+  "high": 0.28368794326241137
+ },
+ "corrected_signed_plus_missed": {
+  "raised": 29,
+  "claims": 119,
+  "deals": 98,
+  "rate": 0.24369747899159663,
+  "low": 0.1666304347826087,
+  "high": 0.32284070260448205
+ },
+ "corrected_all_bidders_plus_missed": {
+  "raised": 31,
+  "claims": 147,
+  "deals": 106,
+  "rate": 0.2108843537414966,
+  "low": 0.13970588235294118,
+  "high": 0.2867372353673722
+ },
+ "corrected_signed_meridian_not_raised": {
+  "raised": 25,
+  "claims": 109,
+  "deals": 91,
+  "rate": 0.22935779816513763,
+  "low": 0.14285714285714285,
+  "high": 0.3162393162393162
+ },
+ "deals_with_any_raised": {
+  "raised": 20,
+  "claims": 91,
+  "deals": 91,
+  "rate": 0.21978021978021978,
+  "low": 0.13186813186813187,
+  "high": 0.3076923076923077
+ },
+ "first_claim_in_each_deal": {
+  "raised": 20,
+  "claims": 91,
+  "deals": 91,
+  "rate": 0.21978021978021978,
+  "low": 0.13186813186813187,
+  "high": 0.3076923076923077
+ },
+ "last_claim_in_each_deal": {
+  "raised": 10,
+  "claims": 91,
+  "deals": 91,
+  "rate": 0.10989010989010989,
+  "low": 0.054945054945054944,
+  "high": 0.17582417582417584
+ },
+ "by_filing_year": {
+  "2022": {
+   "raised": 6,
+   "claims": 40,
+   "share_of_all_deals": 0.3328335832083958
+  },
+  "2023": {
+   "raised": 11,
+   "claims": 28,
+   "share_of_all_deals": 0.3193403298350825
+  },
+  "2024": {
+   "raised": 9,
+   "claims": 42,
+   "share_of_all_deals": 0.34782608695652173
+  }
+ },
+ "weighted_to_all_667_deals_by_year": 0.24991432855001072,
+ "signed_lower_after_not_raised": 7,
+ "raises": {
+  "claims": 26,
+  "deals": 20,
+  "next_step": {
+   "dollars": {
+    "median": 0.25,
+    "low": 0.01,
+    "high": 3.4
+   },
+   "percent": {
+    "median": 2.469512195121948,
+    "low": 0.4733842140855815,
+    "high": 25.0
+   }
+  },
+  "to_signed_price": {
+   "dollars": {
+    "median": 0.37,
+    "low": 0.02,
+    "high": 6.4
+   },
+   "percent": {
+    "median": 4.4483326471799085,
+    "low": 0.4733842140855815,
+    "high": 31.25
+   }
+  },
+  "days": {
+   "median": 5.0,
+   "low": 0.0,
+   "high": 261.0
+  },
+  "within_7_days": 15,
+  "before": {
+   "seller_pushback": 23,
+   "rival_bid": 2,
+   "other": 1
+  }
+ }
+}

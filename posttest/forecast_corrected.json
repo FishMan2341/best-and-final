@@ -1,0 +1,259 @@
+{
+ "status": "POST-TEST CORRECTION: made after the locked test was scored and audited, not a pre-registered result",
+ "cleaned": {
+  "offers": 423,
+  "deals": 172,
+  "raised": 259,
+  "auc": {
+   "baseline": [
+    0.7070816461060363,
+    0.6656968735765701,
+    0.7514526665623001
+   ],
+   "rule_baseline_plus_said_final": [
+    0.745538657124023,
+    0.7038407846005416,
+    0.7899188512020382
+   ],
+   "all_inputs_logistic": [
+    0.7780158206987475,
+    0.7372052119477797,
+    0.820539928517853
+   ],
+   "all_inputs_forest": [
+    0.7752142386288727,
+    0.7367159498845709,
+    0.8167054129116584
+   ]
+  },
+  "brier": {
+   "baseline": 0.21352946589475605,
+   "rule_baseline_plus_said_final": 0.19513388629196393,
+   "all_inputs_logistic": 0.18207424520863535,
+   "all_inputs_forest": 0.18443717696066794
+  },
+  "gain_over_baseline": {
+   "rule_baseline_plus_said_final": [
+    0.03845701101798671,
+    0.018426025910110163,
+    0.060166967666948866
+   ],
+   "all_inputs_logistic": [
+    0.07093417459271123,
+    0.02684010228946681,
+    0.1123685884567645
+   ],
+   "all_inputs_forest": [
+    0.06813259252283643,
+    0.03264576079834226,
+    0.10206265533085764
+   ]
+  },
+  "gain_over_rule": {
+   "all_inputs_logistic": [
+    0.03247716357472452,
+    -0.0033324831905236717,
+    0.06871429614337492
+   ],
+   "all_inputs_forest": [
+    0.029675581504849724,
+    -0.002612064450169929,
+    0.06199410088298975
+   ]
+  },
+  "marks": {
+   "frozen": 69,
+   "dated_by_offer_day": 42
+  },
+  "simple_table": [
+   {
+    "round": "1",
+    "said_final": false,
+    "offers": 169,
+    "raised": 133
+   },
+   {
+    "round": "1",
+    "said_final": true,
+    "offers": 3,
+    "raised": 0
+   },
+   {
+    "round": "2",
+    "said_final": false,
+    "offers": 118,
+    "raised": 75
+   },
+   {
+    "round": "2",
+    "said_final": true,
+    "offers": 12,
+    "raised": 2
+   },
+   {
+    "round": "3",
+    "said_final": false,
+    "offers": 59,
+    "raised": 32
+   },
+   {
+    "round": "3",
+    "said_final": true,
+    "offers": 15,
+    "raised": 1
+   },
+   {
+    "round": "4",
+    "said_final": false,
+    "offers": 22,
+    "raised": 11
+   },
+   {
+    "round": "4",
+    "said_final": true,
+    "offers": 9,
+    "raised": 0
+   },
+   {
+    "round": "5+",
+    "said_final": false,
+    "offers": 13,
+    "raised": 5
+   },
+   {
+    "round": "5+",
+    "said_final": true,
+    "offers": 3,
+    "raised": 0
+   }
+  ]
+ },
+ "uncleaned": {
+  "offers": 679,
+  "deals": 172,
+  "raised": 347,
+  "auc": {
+   "baseline": [
+    0.6283375577236903,
+    0.5912157250849883,
+    0.6701494063640635
+   ],
+   "rule_baseline_plus_said_final": [
+    0.6445435922363806,
+    0.6060030675682593,
+    0.6861993368007288
+   ],
+   "all_inputs_logistic": [
+    0.7325743897781326,
+    0.6956153977431835,
+    0.7700783089454165
+   ],
+   "all_inputs_forest": [
+    0.7245104336654977,
+    0.6888374916735819,
+    0.7615208344849622
+   ]
+  },
+  "brier": {
+   "baseline": 0.23977009260505325,
+   "rule_baseline_plus_said_final": 0.2322897704282207,
+   "all_inputs_logistic": 0.20877150528178845,
+   "all_inputs_forest": 0.21296037750101712
+  },
+  "gain_over_baseline": {
+   "rule_baseline_plus_said_final": [
+    0.016206034512690315,
+    0.0015736440306582168,
+    0.030482266336676028
+   ],
+   "all_inputs_logistic": [
+    0.10423683205444234,
+    0.06939609102066313,
+    0.13765979512380594
+   ],
+   "all_inputs_forest": [
+    0.09617287594180746,
+    0.06473216566812225,
+    0.12620836422550588
+   ]
+  },
+  "gain_over_rule": {
+   "all_inputs_logistic": [
+    0.08803079754175203,
+    0.0550206335557238,
+    0.1197456737591592
+   ],
+   "all_inputs_forest": [
+    0.07996684142911714,
+    0.048849903369336325,
+    0.10899917192842534
+   ]
+  },
+  "marks": {
+   "frozen": 85,
+   "dated_by_offer_day": 49
+  },
+  "simple_table": [
+   {
+    "round": "1",
+    "said_final": false,
+    "offers": 171,
+    "raised": 113
+   },
+   {
+    "round": "1",
+    "said_final": true,
+    "offers": 1,
+    "raised": 0
+   },
+   {
+    "round": "2",
+    "said_final": false,
+    "offers": 154,
+    "raised": 84
+   },
+   {
+    "round": "2",
+    "said_final": true,
+    "offers": 6,
+    "raised": 2
+   },
+   {
+    "round": "3",
+    "said_final": false,
+    "offers": 119,
+    "raised": 60
+   },
+   {
+    "round": "3",
+    "said_final": true,
+    "offers": 13,
+    "raised": 2
+   },
+   {
+    "round": "4",
+    "said_final": false,
+    "offers": 84,
+    "raised": 40
+   },
+   {
+    "round": "4",
+    "said_final": true,
+    "offers": 12,
+    "raised": 2
+   },
+   {
+    "round": "5+",
+    "said_final": false,
+    "offers": 102,
+    "raised": 44
+   },
+   {
+    "round": "5+",
+    "said_final": true,
+    "offers": 17,
+    "raised": 0
+   }
+  ]
+ }
+}

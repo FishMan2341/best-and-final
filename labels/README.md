@@ -11,4 +11,13 @@
 Reading rules settled in pass 2, before scoring: where a bid was made as a total value and the filing itself gives the price per
 share, that price is used; a stated ceiling ("not above $X") is a claim at $X; "low $40s" counts as above $40.
 
-All labels were made by one reader, an AI model (Claude). No filing text is stored here.
+Added after the test:
+
+- `corrections.csv`: four known errors in the main labels, used only in the corrected counts.
+- `net_misses.csv`: ten claims the net missed, six found by us and four by the auditor. Never in the main count.
+- `raises.csv`: for each of the 28 raised claims, the next higher price, its date, and what came just before. `next_price` is empty for Alteryx's
+  Sponsor A, which named only a range. `verified_claims.csv` often gives the last higher price instead of the next one.
+- `signed_lower.csv`: seven claims that were not raised and where the buyer then signed at a lower price.
+
+An AI model (Claude) made all labels. A second model from the same family read the same 140 claims in the audit. No person has checked them.
+No filing text is stored here.

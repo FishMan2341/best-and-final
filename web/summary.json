@@ -1,0 +1,123 @@
+{
+ "main_sentence": "In 92 all-cash US public-company deals that ended in a signed agreement (filings from 2022-24 that we could read), the winning buyer called a price final, or said it would go no higher, 110 times. It later offered more after 26 of them: about one in four (95% interval 15% to 32%).",
+ "headline": {
+  "raised": 26,
+  "claims": 110,
+  "deals": 92,
+  "rate_pct": 23.6,
+  "low_pct": 14.7,
+  "high_pct": 32.5,
+  "not_raised": 84
+ },
+ "not_raised_means": "The filing shows no higher cash price from that buyer later. It does not mean the price stood: after 7 of the 84, the buyer signed at a lower price.",
+ "final_versus_other_offers": {
+  "show_this": {
+   "what": "Every offer by the winning buyer, as listed in the filing",
+   "called_final": {
+    "offers": 101,
+    "raised": 19,
+    "raised_pct": 18.8
+   },
+   "other_offers": {
+    "offers": 578,
+    "raised": 328,
+    "raised_pct": 56.7
+   }
+  },
+  "timing_check": {
+   "what": "Same, but an offer counts as final only if the buyer had said so by that day",
+   "called_final": {
+    "offers": 62,
+    "raised": 11,
+    "raised_pct": 17.7
+   },
+   "other_offers": {
+    "offers": 617,
+    "raised": 336,
+    "raised_pct": 54.5
+   }
+  },
+  "tidied_version": {
+   "what": "One offer a day, rising prices only. This uses the signed price, known only afterwards, so almost every offer but the last counts as raised. Do not show it without that explanation",
+   "called_final": {
+    "offers": 89,
+    "raised": 16,
+    "raised_pct": 18.0
+   },
+   "other_offers": {
+    "offers": 334,
+    "raised": 243,
+    "raised_pct": 72.8
+   }
+  },
+  "caution": "Offers are read by a program and matched to claims read by the AI model, so these counts differ from 26 of 110. Buyers say final when they are near their limit. This does not show that the word makes a price hold."
+ },
+ "simple_table": {
+  "what": "Offers by the winning buyer, by round, that it later raised (same basis as show_this)",
+  "rows": [
+   {
+    "round": "1",
+    "called_final": {
+     "offers": 17,
+     "raised": 5
+    },
+    "other_offers": {
+     "offers": 155,
+     "raised": 108
+    }
+   },
+   {
+    "round": "2",
+    "called_final": {
+     "offers": 20,
+     "raised": 3
+    },
+    "other_offers": {
+     "offers": 140,
+     "raised": 83
+    }
+   },
+   {
+    "round": "3",
+    "called_final": {
+     "offers": 26,
+     "raised": 6
+    },
+    "other_offers": {
+     "offers": 106,
+     "raised": 56
+    }
+   },
+   {
+    "round": "4",
+    "called_final": {
+     "offers": 16,
+     "raised": 4
+    },
+    "other_offers": {
+     "offers": 80,
+     "raised": 38
+    }
+   },
+   {
+    "round": "5+",
+    "called_final": {
+     "offers": 22,
+     "raised": 1
+    },
+    "other_offers": {
+     "offers": 97,
+     "raised": 43
+    }
+   }
+  ]
+ },
+ "second_test": {
+  "period": "filings from January and June 2025",
+  "raised": 1,
+  "claims": 9,
+  "all_bidders_raised": 2,
+  "all_bidders_claims": 11,
+  "verdict": "Too few to decide anything. It neither supports nor contradicts the main result."
+ }
+}

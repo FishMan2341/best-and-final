@@ -1,0 +1,35 @@
+{
+ "who": "all bidders",
+ "rows": [
+  {
+   "wording": "Called it best, final or last",
+   "raised": 19,
+   "claims": 96,
+   "rate_pct": 19.8,
+   "low_pct": 11.0,
+   "high_pct": 29.1,
+   "winning_buyers": {
+    "raised": 19,
+    "claims": 90
+   }
+  },
+  {
+   "wording": "Said it would not, or could not, pay more",
+   "raised": 9,
+   "claims": 44,
+   "rate_pct": 20.5,
+   "low_pct": 9.3,
+   "high_pct": 33.3,
+   "winning_buyers": {
+    "raised": 7,
+    "claims": 20
+   }
+  }
+ ],
+ "gap_points": {
+  "value": 0.7,
+  "low": -13.5,
+  "high": 16.2
+ },
+ "reading": "No clear difference. We had expected refusals to be raised more often; that test failed. The winning-buyer split is shown for completeness; it was not a test and the refusal group is small."
+}

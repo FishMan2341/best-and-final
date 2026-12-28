@@ -1,0 +1,40 @@
+{
+ "limits": [
+  "Only deals that were signed. If a buyer said final and the talks died, there is no filing to read.",
+  "Only all-cash bids for US public companies, in filings from 2022 to 2024.",
+  "378 of 667 filings were read. Early 2023 is missing.",
+  "AI models did all the reading. No person has checked the labels. A second AI model from the same family agreed on whether the price was raised in 139 of 140 claims.",
+  "The filings are written by the company and its lawyers after the fact. A claim they left out cannot be counted.",
+  "26 raises come from 20 deals. Two deals gave three each.",
+  "The second test, on 2025 filings, was too small: 1 of 9.",
+  "The game claims were read in a converted copy of the filings, not on sec.gov."
+ ],
+ "do_not_say": [
+  "that a buyer lied or bluffed: a higher price is normal bargaining, and often a rival had appeared",
+  "that pushing back works one time in four",
+  "that saying final makes a price hold",
+  "that this is the first count: we found no published count, which is not the same thing"
+ ],
+ "prior_work": [
+  {
+   "authors": "Liu, Officer and Tu",
+   "title": "Negotiation, auction, or negotiauction?! Evidence from the field",
+   "year": 2023,
+   "url": "https://www.aeaweb.org/conference/2024/program/paper/rntssT5k",
+   "what": "841 deals. Winning bidders make three to four bids on average; about 8% use a single first-and-final offer."
+  },
+  {
+   "authors": "Gorbenko, Green and Mirani",
+   "title": "Deal Terms in Takeovers",
+   "year": 2026,
+   "url": "https://www.brettgreen.info/drafts/deal_terms.pdf",
+   "what": "Every formal offer in 673 US mergers, 2015-2021, collected by hand from the same filing section."
+  }
+ ],
+ "prior_work_sentence": "We found no published count of how often a final merger price is later raised.",
+ "credits": [
+  "Filings: SEC EDGAR (public record).",
+  "Deal index from kl3m-index-edgar-filings by the ALEA Institute, CC BY 4.0, filtered.",
+  "2022-24 filing text read in EDGAR_FILINGS_DATASET by anonymous-md, CC BY-NC 4.0. No text from it is shown."
+ ]
+}

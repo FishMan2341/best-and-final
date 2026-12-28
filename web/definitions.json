@@ -1,0 +1,140 @@
+{
+ "plain_range": "Depending on how you count, 22% to 26% of the winning buyer's final prices were later raised, about 20% for all bidders, and 11% if only the last final price in each deal counts.",
+ "ways": [
+  {
+   "name": "Winning buyer, main count",
+   "raised": 26,
+   "out_of": 110,
+   "unit": "claims",
+   "rate_pct": 23.6,
+   "low_pct": 14.7,
+   "high_pct": 32.5,
+   "basis": "planned before the test",
+   "note": null
+  },
+  {
+   "name": "Winning buyer, known label errors fixed",
+   "raised": 26,
+   "out_of": 109,
+   "unit": "claims",
+   "rate_pct": 23.9,
+   "low_pct": 15.1,
+   "high_pct": 32.5,
+   "basis": "after the test",
+   "note": null
+  },
+  {
+   "name": "Winning buyer, plus ten claims we first missed",
+   "raised": 29,
+   "out_of": 119,
+   "unit": "claims",
+   "rate_pct": 24.4,
+   "low_pct": 16.7,
+   "high_pct": 32.3,
+   "basis": "after the test",
+   "note": null
+  },
+  {
+   "name": "All bidders, main count",
+   "raised": 28,
+   "out_of": 140,
+   "unit": "claims",
+   "rate_pct": 20.0,
+   "low_pct": 12.6,
+   "high_pct": 27.9,
+   "basis": "planned before the test",
+   "note": null
+  },
+  {
+   "name": "All bidders, known label errors fixed",
+   "raised": 28,
+   "out_of": 137,
+   "unit": "claims",
+   "rate_pct": 20.4,
+   "low_pct": 12.3,
+   "high_pct": 28.4,
+   "basis": "after the test",
+   "note": null
+  },
+  {
+   "name": "Deals with any final price raised",
+   "raised": 20,
+   "out_of": 91,
+   "unit": "deals",
+   "rate_pct": 22.0,
+   "low_pct": 13.2,
+   "high_pct": 30.8,
+   "basis": "after the test",
+   "note": null
+  },
+  {
+   "name": "First final price in each deal",
+   "raised": 20,
+   "out_of": 91,
+   "unit": "deals",
+   "rate_pct": 22.0,
+   "low_pct": 13.2,
+   "high_pct": 30.8,
+   "basis": "after the test",
+   "note": "the lowest price called final"
+  },
+  {
+   "name": "Last final price in each deal",
+   "raised": 10,
+   "out_of": 91,
+   "unit": "deals",
+   "rate_pct": 11.0,
+   "low_pct": 5.5,
+   "high_pct": 17.6,
+   "basis": "after the test",
+   "note": "Lower because a final price that was raised is often followed by another final price, and only the last one counts here."
+  }
+ ],
+ "from_the_audit": [
+  {
+   "name": "Winning buyer, clear claims only",
+   "raised": 23,
+   "out_of": 103,
+   "rate_pct": 22.3,
+   "low_pct": 12.6,
+   "high_pct": 31.5
+  },
+  {
+   "name": "Winning buyer, hedged claims and plain refusals too",
+   "rate_pct": 26.0,
+   "note": "31 to 33 of 120 to 126"
+  },
+  {
+   "name": "All bidders, clear claims only",
+   "raised": 23,
+   "out_of": 120,
+   "rate_pct": 19.2
+  }
+ ],
+ "by_filing_year": [
+  {
+   "year": 2022,
+   "raised": 6,
+   "claims": 40,
+   "raised_pct": 15.0
+  },
+  {
+   "year": 2023,
+   "raised": 11,
+   "claims": 28,
+   "raised_pct": 39.3
+  },
+  {
+   "year": 2024,
+   "raised": 9,
+   "claims": 42,
+   "raised_pct": 21.4
+  }
+ ],
+ "weighted_by_year_pct": 25.2,
+ "weighted_by_year_audit_pct": 25.3,
+ "check": {
+  "main_claims": 110,
+  "corrected_claims": 109
+ }
+}

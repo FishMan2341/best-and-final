@@ -16,15 +16,21 @@ Read on 2026-12-28. This is a careful reading, not legal advice.
 - Our own labels (genuine or not, raised or not).
 - Credit line for the deal list: "Deal index from kl3m-index-edgar-filings by the ALEA Institute, CC BY 4.0, filtered."
 
-## Re-fetch from the SEC first
+- Our own short paraphrases of what a buyer said, with the link and section name.
 
-- **Every quote shown in the game or a post.** Quotes here were read in the mirrors' converted text. Open each sec.gov link, copy the words from the
+## Quotes: none for now
+
+No quote is published. If one is wanted later, take it from the SEC:
+
+- **Every quote shown in the game or a post.** The claims were read in the mirrors' converted text. Open each sec.gov link, copy the words from the
   filing itself, and cite the filing. That gives an accurate quote and removes any reliance on the mirrors' terms. It matters most for 2016-2021 quotes.
 - Any longer passage, or any full diary.
 
 ## Do not publish
 
 - Mirror text in bulk, parquet pieces, or a dataset of filing passages taken from the mirrors.
+- For a public copy of this repository, consider leaving out `models/frozen.joblib` and `data/explore_offers.csv`: they are numbers, but they come from
+  the 2016-2021 mirror, which has no licence. Push only `main` and the tags. Earlier commits hold 39 short quotes.
 - The fitted model as part of a paid product without a fresh build from SEC text. It was fitted on features read from mirror text.
 
 ## Practical note

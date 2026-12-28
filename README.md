@@ -5,17 +5,21 @@ When a buyer says "this is our best and final offer", how often does it later pa
 Companies that agree to be bought publish a diary of the talks. This project reads those diaries, finds the moments when a buyer
 said its price was final, and checks what the same buyer did next.
 
-**About one time in four.** In all-cash US public-company deals that ended in a signed agreement (2022-2024 filings), the buyer that signed had
-called a price final 110 times. It later offered more after 26 of them: 23.6%, with a 95% interval of 15% to 32%. For comparison, buyers
-raised 73% of their other offers.
+**In 92 all-cash US public-company deals that ended in a signed agreement (filings from 2022-24 that we could read), the winning buyer called a price final, or said it would go no higher, 110 times. It later offered more after 26 of them: about one in four (95% interval 15% to 32%).**
+
+For comparison, on the plain list of offers those buyers raised 19% of the offers they called final and 57% of their others. If only the last
+"final" in each deal counts, 11% were raised.
 
 The rules were fixed before the filings were opened. Four of the five pass-or-fail tests passed; the fifth, on wording, did not.
+An audit then found that both forecast tests had passed with a leak. Corrected, the model does not clearly beat a simple rule on the main test, so we do not use it.
 
 - [RESULT.md](RESULT.md): every mark, the accuracy checks and the limits
 - [PREREG.md](PREREG.md) and [AMENDMENTS.md](AMENDMENTS.md): the rules, and what changed before opening
 - [RESEARCH_LEDGER.md](RESEARCH_LEDGER.md): everything tried, failures included
 - [labels/](labels): every hand verdict
-- [game/](game): 39 checked claims for a guessing game
+- [posttest/](posttest): everything computed after the test, with its code
+- [game/](game): 39 checked claims for a guessing game, in our own words
+- [web/](web): the numbers for a site, with a guide to each field
 - [DATA_TERMS.md](DATA_TERMS.md): where the filings came from and what may be published
 
 ## Run it
@@ -29,4 +33,8 @@ python -m best_and_final.score   <tables> <verified claims csv> models/frozen.jo
 ```
 
 Filing text is not in this repository. Code is MIT licensed. Filings are public records on [SEC EDGAR](https://www.sec.gov/edgar).
-The verdicts were made by one reader, an AI model (Claude).
+AI models did all the reading; no person has checked the labels.
+
+We found no published count of how often a "final" merger price is later raised. Close work:
+[Liu, Officer and Tu](https://www.aeaweb.org/conference/2024/program/paper/rntssT5k) on how merger bids proceed, and
+[Gorbenko, Green and Mirani](https://www.brettgreen.info/drafts/deal_terms.pdf) on every formal offer in 673 mergers.

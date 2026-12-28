@@ -1,7 +1,11 @@
-acc,company,buyer,price,raised,how_found,note
-0000865058-22-000040,National Security Group,Parent (Vivek Ranadive),16.35,0,six full diaries,'submitted a Letter of Intent with its final offer'
-0001193125-22-279266,RealNetworks,Glaser,0.73,0,seen in pass 2,'would not go further'
-0001140361-23-046033,Tabula Rasa HealthCare,Nautic,10.5,0,wider search after scoring,'offering a final price'
-0001104659-23-082716,eMagin,Parent,2.08,0,wider search after scoring,arguable: 'made the final offer' may be the filing's own word
-0001193125-24-206267,Envestnet,Bain,62.75,1,seen in pass 2,'final' proposal letter; later $63.15
-0001193125-24-169200,Perficient,EQT,73.5,1,wider search after scoring,'final' proposal; later $76.00
+acc,company,buyer,kind,price,raised,found_by,how_found,note
+0000865058-22-000040,National Security Group,Parent (Vivek Ranadive),BF,16.35,0,builder,six diaries read in full,letter of intent described as its final offer
+0001193125-22-279266,RealNetworks,Glaser,REF,0.73,0,builder,second pass,said it would go no further
+0001140361-23-046033,Tabula Rasa HealthCare,Nautic,BF,10.50,0,builder,wider search after scoring,offered it as a final price
+0001104659-23-082716,eMagin,Parent,BF,2.08,0,builder,wider search after scoring,arguable: the word final may be the filing's own
+0001193125-24-206267,Envestnet,Bain,BF,62.75,1,builder,second pass,proposal letter called final; later $63.15
+0001193125-24-169200,Perficient,EQT,BF,73.50,1,builder,wider search after scoring,proposal called final; later $76.00
+0001193125-24-199465,Aaron's Company,IQVentures,REF,10.05,1,auditor,audit,said it was unwilling to increase; later $10.10
+0001193125-24-226433,Galaxy Gaming,Evolution,BF,3.20,0,auditor,audit,announced in advance as what would be its final offer; our own rule (PREREG) treats that wording as hedged
+0001104659-23-100257,Sovos Brands,Campbell Soup,REF,23.00,0,auditor,audit,called it the outer limit of what it would pay
+0001140361-24-030010,Hibbett,JD Sports,REF,87.50,0,auditor,audit,said it would not move further on price

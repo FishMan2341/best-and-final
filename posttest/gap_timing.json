@@ -1,0 +1,185 @@
+{
+ "status": "POST-TEST: a check on P1, not a pre-registered result",
+ "cleaned": {
+  "final": {
+   "offers": 89,
+   "raised": 16
+  },
+  "other": {
+   "offers": 334,
+   "raised": 243
+  },
+  "by_round": [
+   {
+    "round": "1",
+    "final": {
+     "offers": 21,
+     "raised": 5
+    },
+    "other": {
+     "offers": 151,
+     "raised": 128
+    }
+   },
+   {
+    "round": "2",
+    "final": {
+     "offers": 31,
+     "raised": 5
+    },
+    "other": {
+     "offers": 99,
+     "raised": 72
+    }
+   },
+   {
+    "round": "3",
+    "final": {
+     "offers": 24,
+     "raised": 5
+    },
+    "other": {
+     "offers": 50,
+     "raised": 28
+    }
+   },
+   {
+    "round": "4",
+    "final": {
+     "offers": 9,
+     "raised": 0
+    },
+    "other": {
+     "offers": 22,
+     "raised": 11
+    }
+   },
+   {
+    "round": "5+",
+    "final": {
+     "offers": 4,
+     "raised": 1
+    },
+    "other": {
+     "offers": 12,
+     "raised": 4
+    }
+   }
+  ],
+  "final_said_by_offer_day": {
+   "offers": 56,
+   "raised": 9
+  },
+  "not_said_by_offer_day": {
+   "offers": 367,
+   "raised": 250
+  },
+  "called_final_only_on_a_later_day": 33,
+  "as_published": [
+   -0.4901136222707769,
+   -0.5913791765324317,
+   -0.38763007054793697
+  ],
+  "later_claims_dropped": [
+   -0.4623420343453456,
+   -0.5888093041991962,
+   -0.32051596162419677
+  ],
+  "later_claims_counted_as_ordinary": [
+   -0.4280924734230254,
+   -0.5515350607530076,
+   -0.2939657701996443
+  ]
+ },
+ "uncleaned": {
+  "final": {
+   "offers": 101,
+   "raised": 19
+  },
+  "other": {
+   "offers": 578,
+   "raised": 328
+  },
+  "by_round": [
+   {
+    "round": "1",
+    "final": {
+     "offers": 17,
+     "raised": 5
+    },
+    "other": {
+     "offers": 155,
+     "raised": 108
+    }
+   },
+   {
+    "round": "2",
+    "final": {
+     "offers": 20,
+     "raised": 3
+    },
+    "other": {
+     "offers": 140,
+     "raised": 83
+    }
+   },
+   {
+    "round": "3",
+    "final": {
+     "offers": 26,
+     "raised": 6
+    },
+    "other": {
+     "offers": 106,
+     "raised": 56
+    }
+   },
+   {
+    "round": "4",
+    "final": {
+     "offers": 16,
+     "raised": 4
+    },
+    "other": {
+     "offers": 80,
+     "raised": 38
+    }
+   },
+   {
+    "round": "5+",
+    "final": {
+     "offers": 22,
+     "raised": 1
+    },
+    "other": {
+     "offers": 97,
+     "raised": 43
+    }
+   }
+  ],
+  "final_said_by_offer_day": {
+   "offers": 62,
+   "raised": 11
+  },
+  "not_said_by_offer_day": {
+   "offers": 617,
+   "raised": 336
+  },
+  "called_final_only_on_a_later_day": 39,
+  "as_published": [
+   -0.35436366855105783,
+   -0.4538493475890558,
+   -0.2519186042776073
+  ],
+  "later_claims_dropped": [
+   -0.33387241966235526,
+   -0.44753149191998465,
+   -0.2145017013202488
+  ],
+  "later_claims_counted_as_ordinary": [
+   -0.3185438567131034,
+   -0.4363955744730082,
+   -0.1908049416187191
+  ]
+ }
+}
