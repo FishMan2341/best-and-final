@@ -46,7 +46,8 @@ def test_finds_filings_in_dictionary_and_plain_pages(version):
     rf = Local(f.getvalue())
     md = pq.read_metadata(io.BytesIO(rf.raw))
     small = fetch.read_small(rf, md, 0, ["file_stem", "char_count"])
-    want = {ids[3], ids[120], ids[400], ids[599]}
-    got = dict(fetch.texts(rf, md, 0, small["file_stem"].to_pylist(), small["char_count"].to_pylist(), want))
-    assert set(got) == want
-    assert all(got[a].decode() == docs[ids.index(a)] for a in want)
+    names, sizes = small["file_stem"].to_pylist(), small["char_count"].to_pylist()
+    p = fetch.probe(rf, md, 0)
+    assert 0 < p[3] < 600  # rows on both sides
+    for r in (3, 120, p[3] - 1, p[3], 400, 599):
+        assert fetch.one_text(rf, p, names, sizes, ids[r]).decode() == docs[r]

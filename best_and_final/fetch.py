@@ -9,6 +9,7 @@ import argparse
 import collections
 import gzip
 import io
+import json
 import os
 import random
 import re
@@ -246,65 +247,77 @@ def _from_dictionary(rf, a, b, wanted, step=400000):
         out += dc.decompress(buf)
 
 
-def _scan_plain(buf, wanted):
-    """Find wanted filings in raw bytes holding whole or cut plain pages."""
+STEM = re.compile(rb"\*\*(\d{10}-\d\d-\d{6})")
+
+
+def _scan_plain(buf):
+    """Yield (offset, accession, text) for each filing in raw bytes that hold whole or cut plain pages."""
     i = buf.find(MAGIC)
     while i >= 0:
         try:
-            page = zstandard.ZstdDecompressor().decompressobj().decompress(buf[i:])
+            d = zstandard.ZstdDecompressor().decompressobj()
+            page = d.decompress(buf[i:])
+            rows = _values(page) if d.eof else []
         except zstandard.ZstdError:
-            page = b""
-        for x in wanted if page else ():
-            if x.encode() in page:
-                for v in _values(page):
-                    if x.encode() in v[:600]:
-                        yield x, v
+            rows = []
+        for v in rows:
+            m = STEM.search(v[:600])
+            yield i, m.group(1).decode() if m else "", v
         i = buf.find(MAGIC, i + 4)
 
 
-def texts(rf, md, g, ids, sizes, wanted, window=700000):
-    """Yield (accession, bytes) for wanted filings in row group `g`.
-
-    Early rows of the text column sit in one dictionary page, later rows in plain pages. `ids` and `sizes` (characters)
-    say where each filing should be, so plain pages are reached with a small window that widens if it misses.
-    """
+def probe(rf, md, g):
+    """How many rows of the text column sit in the dictionary page, and where the plain pages start."""
     rg = md.row_group(g)
     col = next(rg.column(j) for j in range(rg.num_columns) if rg.column(j).path_in_schema == "parsed_md")
     a, b = crange(col)
-    row = {x: next(i for i, s in enumerate(ids) if x in s) for x in wanted}
-    head = rf.get(col.data_page_offset, min(b, col.data_page_offset + 40000))
+    head = rf.get(col.data_page_offset, min(b, col.data_page_offset + 12000))
     i = n_dict = 0
-    while col.data_page_offset + i < b:  # index pages, then the first plain page
+    while col.data_page_offset + i < b:
         h, j = _struct(head, i)
         v2 = 8 in h
         if (h[8][4] if v2 else h[5][2]) == 0:
             break
         n_dict += h[8 if v2 else 5][1]
         i = j + h[3]
-    plain = col.data_page_offset + i
-    early = {x for x in wanted if row[x] < n_dict}
-    if early:
-        yield from _from_dictionary(rf, a, b, early)
-    total = sum(sizes[n_dict:]) or 1
-    for x in wanted - early:
-        c0 = plain + (b - plain) * sum(sizes[n_dict : row[x]]) / total
-        c1 = c0 + (b - plain) * sizes[row[x]] / total
-        w, have = window, None
-        while True:
-            lo, hi = int(max(plain, c0 - w)), int(min(b, c1 + w))
-            if have is None:
-                buf = rf.get(lo, hi)
-            else:
-                buf = (rf.get(lo, have[0]) if lo < have[0] else b"") + buf
-                buf += rf.get(have[1], hi) if hi > have[1] else b""
-            have = lo, hi
-            v = next((v for k, v in _scan_plain(buf, {x}) if len(v) > 0.9 * sizes[row[x]]), None)
-            if v is not None:
-                yield x, v
-                break
-            if lo == plain and hi == b:
-                break
-            w *= 3
+    return a, b, col.data_page_offset, n_dict, col.data_page_offset + i
+
+
+def cost(p, sizes, r):
+    """Bytes needed to reach row `r`."""
+    a, b, d0, n_dict, plain = p
+    if r < n_dict:
+        return (d0 - a) * sum(sizes[: r + 1]) / max(1, sum(sizes[:n_dict]))
+    return 300000 + (b - plain) * sizes[r] / max(1, sum(sizes[n_dict:]))
+
+
+def one_text(rf, p, ids, sizes, acc):
+    """The text of one filing, reading as little as possible."""
+    a, b, d0, n_dict, plain = p
+    order = {s[:20]: i for i, s in enumerate(ids)}
+    r = order[acc]
+    if r < n_dict:
+        return next((v for _, v in _from_dictionary(rf, a, d0, {acc})), None)
+    per_char = (b - plain) / max(1, sum(sizes[n_dict:]))
+    start = plain + per_char * sum(sizes[n_dict:r])
+    lo, hi = int(max(plain, start - 150000)), int(min(b, start + per_char * sizes[r] + 150000))
+    buf = rf.get(lo, hi)
+    while True:
+        seen = [(order[k], v) for _, k, v in _scan_plain(buf) if k in order]
+        for i, v in seen:
+            if i == r and len(v) >= 0.9 * sizes[r]:
+                return v
+        first, last = (seen[0][0], seen[-1][0]) if seen else (r, r)
+        back = lo > plain and (not seen or first >= r)
+        fwd = hi < b and (not seen or last <= r)
+        if not back and not fwd:
+            return None
+        if back:
+            n = int(max(plain, lo - 200000 - 1.2 * per_char * sum(sizes[r : first + 1])))
+            buf, lo = rf.get(n, lo) + buf, n
+        if fwd:
+            n = int(min(b, hi + 200000 + 1.2 * per_char * sum(sizes[last : r + 1])))
+            buf, hi = buf + rf.get(hi, n), n
 
 
 def acquire(lock, name):
@@ -319,91 +332,145 @@ def acquire(lock, name):
             time.sleep(20)
 
 
+def plan_file(path, X, cache):
+    """Locate the wanted filings of one parquet file. Saved, so each file is searched once."""
+    f = os.path.join(cache, path.replace("/", "_") + ".plan.json")
+    if os.path.exists(f):
+        return json.load(open(f))
+    rf = Remote(path)
+    md = rf.footer(os.path.join(cache, path.replace("/", "_") + ".foot"))
+    left, out = set(X.acc), []
+    for g in range(md.num_row_groups):
+        rg = md.row_group(g)
+        s = next(
+            c.statistics for c in map(rg.column, range(rg.num_columns)) if c.path_in_schema == "accession"
+        )
+        if not left:
+            break
+        if s is not None and s.has_min_max and not any(s.min <= c <= s.max for c in X.cik10):
+            continue
+        small = read_small(rf, md, g, ["file_stem", "char_count"])
+        ids, sizes = small["file_stem"].to_pylist(), small["char_count"].to_pylist()
+        hit = [a for a in left if any(i.startswith(a) for i in ids)]
+        if hit:
+            p = probe(rf, md, g)
+            for acc in hit:
+                r = next(i for i, x in enumerate(ids) if x.startswith(acc))
+                out.append(dict(acc=acc, path=path, g=g, p=p, ids=ids, sizes=sizes, cost=cost(p, sizes, r)))
+            left -= set(hit)
+    with open(f + ".tmp", "w") as h:
+        json.dump(out, h)
+    os.replace(f + ".tmp", f)
+    return out
+
+
 def run(deals, out, cache, cap_mb, lock, seed=5):
-    """One polite turn. `deals` needs columns acc, cik, filingDate. Returns True when nothing is left."""
+    """One polite turn. `deals` needs acc, cik, filingDate and `later` (fetched only after the rest).
+
+    Order: deals not marked `later` first, then cheapest first. Cost depends on where a row happens to sit in the
+    file, not on what the filing says. Returns "done", "cap" or "more".
+    """
     os.makedirs(out, exist_ok=True)
     os.makedirs(cache, exist_ok=True)
     spent_file = os.path.join(cache, "bytes.txt")
     spent = int(open(spent_file).read()) if os.path.exists(spent_file) else 0
-    done_file = os.path.join(cache, "absent.txt")
-    absent = set(open(done_file).read().split()) if os.path.exists(done_file) else set()
-    have = {f[:-3] for f in os.listdir(out)} | absent
-    todo = deals[~deals.acc.isin(have)]
-    print("to fetch", len(todo), "of", len(deals), "spent MB", round(spent / 1e6), flush=True)
-    if todo.empty:
-        return True
     count, t0 = collections.Counter(), None
-    over = lambda: spent + METER.total > cap_mb * 1e6 or time.time() - t0 > MAX_TURN
+    todo = deals.assign(ym=deals.filingDate.str[:7], cik10=deals.cik.astype(int).map("{:010d}".format))
+    out_of_time = lambda: time.time() - t0 > MAX_TURN
+    over_cap = lambda more=0: spent + METER.total + more > cap_mb * 1e6
 
-    def job(item):
-        path, X = item
-        if over():
-            count["stopped"] += 1
+    def locate(item):
+        if out_of_time() or over_cap():
+            count["unplanned"] += 1
+            return []
+        try:
+            return plan_file(*item, cache)
+        except Exception as e:
+            count["error"] += 1
+            print("error", item[0], repr(e)[:200], flush=True)
+            return []
+
+    remotes = {}
+
+    def grab(w):
+        if out_of_time():
+            count["left"] += 1
+            return
+        if over_cap(w["cost"]):
+            count["capped"] += 1
             return
         try:
-            rf = Remote(path)
-            md = rf.footer(os.path.join(cache, path.replace("/", "_") + ".foot"))
-            left = set(X.acc)
-            for g in range(md.num_row_groups):
-                if over():
-                    return
-                rg = md.row_group(g)
-                s = next(
-                    c.statistics
-                    for c in map(rg.column, range(rg.num_columns))
-                    if c.path_in_schema == "accession"
-                )
-                if s is not None and s.has_min_max and not any(s.min <= c <= s.max for c in X.cik10):
-                    continue
-                small = read_small(rf, md, g, ["file_stem", "char_count"])
-                ids, sizes = small["file_stem"].to_pylist(), small["char_count"].to_pylist()
-                want = {a for a in left if any(a in i for i in ids)}
-                for acc, v in texts(rf, md, g, ids, sizes, want) if want else ():
-                    tmp = os.path.join(cache, acc + ".tmp")
-                    with gzip.open(tmp, "wb", 6) as f:
-                        f.write(v)
-                    os.replace(tmp, os.path.join(out, acc + ".gz"))
-                    left.discard(acc)
-                    count["ok"] += 1
-            if len(FILES[X.ym.iloc[0]]) == 1 and left:  # whole month searched
-                with METER.lock, open(done_file, "a") as f:
-                    f.write("".join(a + "\n" for a in left))
-                count["absent"] += len(left)
+            rf = remotes.get(w["path"]) or remotes.setdefault(w["path"], Remote(w["path"]))
+            v = one_text(rf, w["p"], w["ids"], w["sizes"], w["acc"])
+            if v is None:
+                raise IOError("not found in pages " + w["acc"])
+            tmp = os.path.join(cache, w["acc"] + ".tmp")
+            with gzip.open(tmp, "wb", 6) as f:
+                f.write(v)
+            os.replace(tmp, os.path.join(out, w["acc"] + ".gz"))
+            count["ok"] += 1
         except Exception as e:
             count["error"] += 1
             print("error", repr(e)[:200], flush=True)
+        if count["ok"] % 10 == 0:
+            print(
+                dict(count),
+                round((spent + METER.total) / 1e6),
+                "MB",
+                round(time.time() - t0),
+                "s",
+                flush=True,
+            )
 
     acquire(lock, "best-and-final")
     t0 = time.time()
     try:
-        r = session().get(f"https://huggingface.co/api/datasets/{REPO}", timeout=60).json()
-        FILES = collections.defaultdict(list)
-        for x in r["siblings"]:
-            m = re.search(r"data/.*v1-(\d{4}-\d\d).*\.parquet$", x["rfilename"])
+        listing = os.path.join(cache, "files.json")
+        if not os.path.exists(listing):
+            METER.wait()
+            r = session().get(f"https://huggingface.co/api/datasets/{REPO}", timeout=60).json()
+            with open(listing, "w") as f:
+                json.dump([x["rfilename"] for x in r["siblings"]], f)
+        files = collections.defaultdict(list)
+        for x in json.load(open(listing)):
+            m = re.search(r"data/.*v1-(\d{4}-\d\d).*\.parquet$", x)
             if m:
-                FILES[m.group(1)].append(x["rfilename"])
-        todo = todo.assign(ym=todo.filingDate.str[:7], cik10=todo.cik.astype(int).map("{:010d}".format))
-        items = [(p, X) for ym, X in todo.groupby("ym") for p in FILES[ym]]
+                files[m.group(1)].append(x)
+        items = [(p, X) for ym, X in todo.groupby("ym") for p in files[ym]]
         random.Random(seed).shuffle(items)
         with ThreadPoolExecutor(2) as ex:
-            for k, _ in enumerate(ex.map(job, items)):
+            found = [w for L in ex.map(locate, items) for w in L]
+            print(
+                "located",
+                len({w["acc"] for w in found}),
+                "of",
+                len(todo),
+                dict(count),
+                round((spent + METER.total) / 1e6),
+                "MB",
+                flush=True,
+            )
+            if not count["unplanned"] and not count["error"]:
+                later = dict(zip(deals.acc, deals.later))
+                have = {f[:-3] for f in os.listdir(out)}
+                found = [w for w in found if w["acc"] not in have]
+                found.sort(key=lambda w: (later[w["acc"]], w["cost"]))
                 print(
-                    k + 1,
-                    "/",
-                    len(items),
-                    round(METER.total / 1e6),
-                    "MB",
-                    dict(count),
-                    round(time.time() - t0),
-                    "s",
+                    "to fetch",
+                    len(found),
+                    "first group MB",
+                    round(sum(w["cost"] for w in found if not later[w["acc"]]) / 1e6),
                     flush=True,
                 )
+                list(ex.map(grab, found))
     finally:
         shutil.rmtree(lock, ignore_errors=True)
         with open(spent_file, "w") as f:
             f.write(str(spent + METER.total))
         print("lock released", dict(count), "spent MB", round((spent + METER.total) / 1e6), flush=True)
-    return count["stopped"] == 0 and count["error"] == 0 and not over()
+    if count["unplanned"] or count["left"] or count["error"]:
+        return "cap" if over_cap() else "more"
+    return "cap" if count["capped"] else "done"
 
 
 if __name__ == "__main__":
@@ -413,4 +480,7 @@ if __name__ == "__main__":
     ap.add_argument("--cap-mb", type=float, default=2500)
     k = ap.parse_args()
     d = pd.read_csv(k.deals, dtype=str).drop_duplicates("acc")
-    raise SystemExit(0 if run(d, k.out, k.cache, k.cap_mb, k.lock) else 3)
+    d["later"] = d.has_stock_forms == "True"
+    state = run(d, k.out, k.cache, k.cap_mb, k.lock)
+    print("state", state, flush=True)
+    raise SystemExit(dict(done=0, cap=4, more=3)[state])
