@@ -218,7 +218,7 @@ def _values(page):
     return []
 
 
-def _from_dictionary(rf, a, b, wanted, step=400000):
+def _from_dictionary(rf, a, b, wanted, step=750000):
     """Stream the dictionary page from its start until every wanted filing has been seen."""
     left, pos, out, p, dc, end = set(wanted), a, bytearray(), 0, None, b
     while left:
