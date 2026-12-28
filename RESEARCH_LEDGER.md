@@ -65,3 +65,12 @@ counted it.
   refusals such as "would be unable to increase the price above $12.50".
 - 45 blinded exploration cards were read to settle the edge cases in `PREREG.md`.
 - The all-bidder rate was the scout's headline. The headline is now the signed buyer's rate, because its outcome is always visible in the filing.
+
+## Locked test, 2022-2024 (scored once)
+
+Full table in [RESULT.md](RESULT.md).
+
+- Signed buyers raised 26 of 110 hand-read final claims (23.6%); all bidders 28 of 140 (20.0%).
+- Round-matched gap -49.0 points, passed. Forecast passed on cleaned and uncleaned offers. Losing bidders passed.
+- **Failed:** flat refusals are not raised more often than "best and final" claims (+0.7 points; exploration had shown +12.8).
+- After scoring: corrected first-pass errors, then a wider search for claims the net missed. It found six, two of them raised.
