@@ -220,6 +220,19 @@ def _struct(b, i):
             raise ValueError(f"thrift type {t}")
 
 
+def page_header(rf, pos, end, first=1000):
+    """Header at `pos` and its length. Headers can hold long minimum and maximum texts, so read more if cut off."""
+    n = first
+    while True:
+        head = rf.get(pos, min(end, pos + n))
+        try:
+            return _struct(head, 0)
+        except IndexError:
+            if pos + n >= end or n > 2_000_000:
+                raise
+            n *= 6
+
+
 def _values(page, n):
     """The `n` byte-array values of a decompressed plain page. A version 1 page has one more item first: its levels."""
     out, p = [], 0
@@ -264,17 +277,14 @@ def probe(rf, md, g):
     rg = md.row_group(g)
     col = next(rg.column(j) for j in range(rg.num_columns) if rg.column(j).path_in_schema == "parsed_md")
     a, b = crange(col)
-    head = rf.get(col.data_page_offset, min(b, col.data_page_offset + 12000))
     i = n_dict = 0
     while col.data_page_offset + i < b:
-        if i + 200 > len(head) and col.data_page_offset + len(head) < b:  # more index pages than expected
-            head += rf.get(col.data_page_offset + len(head), min(b, col.data_page_offset + i + 60000))
-        h, j = _struct(head, i)
+        h, j = page_header(rf, col.data_page_offset + i, b)
         v2 = 8 in h
         if (h[8][4] if v2 else h[5][2]) == 0:
             break
         n_dict += h[8 if v2 else 5][1]
-        i = j + h[3]
+        i += j + h[3]
     return a, b, col.data_page_offset, n_dict, col.data_page_offset + i
 
 
@@ -294,7 +304,7 @@ def one_text(rf, p, ids, sizes, acc):
         return next((v for _, v in _from_dictionary(rf, a, d0, {acc})), None)
     pos, row = plain, n_dict
     while pos < b:  # hop from page header to page header; each one says how many rows and bytes follow
-        h, j = _struct(rf.get(pos, min(b, pos + 200)), 0)
+        h, j = page_header(rf, pos, b)
         v2 = 8 in h
         n = h[8 if v2 else 5][1]
         if r < row + n:
@@ -334,8 +344,7 @@ def acquire(lock, name):
             if own_dead_lock(lock, name):
                 shutil.rmtree(lock, ignore_errors=True)
                 continue
-            print("lock busy", time.strftime("%H:%M"), flush=True)
-            time.sleep(20)
+            time.sleep(0.3)
 
 
 def plan_file(path, X, cache):
