@@ -1,0 +1,9 @@
+# filing text and anything that quotes it at length
+private/
+*.gz
+*.parquet
+*.jsonl
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.venv/
