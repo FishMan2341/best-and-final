@@ -14,6 +14,7 @@ import os
 import random
 import re
 import shutil
+import subprocess
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -29,11 +30,28 @@ REPO = "anonymous-md/EDGAR_FILINGS_DATASET"
 RATE, GAP, MAX_TURN = 1.5e6, 0.5, 14 * 60
 
 
+class TurnOver(Exception):
+    pass
+
+
 class Meter:
     """Shared pacing and byte count."""
 
     def __init__(self):
         self.lock, self.next, self.total = threading.Lock(), 0.0, 0
+        self.stop_at = float("inf")  # end of the turn: retries never hold the shared lock past this
+        self.save = lambda total: None
+
+    def add(self, n):
+        with self.lock:
+            self.total += n
+            self.save(self.total)
+
+    def nap(self, seconds):
+        """Wait before a retry, or give up quietly when the turn is over; the next turn resumes."""
+        if time.time() + seconds > self.stop_at:
+            raise TurnOver("network still down at the end of the turn")
+        time.sleep(seconds)
 
     def wait(self, nbytes=0):
         with self.lock:
@@ -63,10 +81,10 @@ class Remote:
             try:
                 r = session().head(self.url, allow_redirects=False, timeout=60)
             except requests.RequestException:
-                time.sleep(min(60, 5 * (k + 1)))
+                METER.nap(min(60, 5 * (k + 1)))
                 continue
             if r.status_code in (429, 500, 502, 503, 504):
-                time.sleep(20 * (k + 1))
+                METER.nap(20 * (k + 1))
                 continue
             break
         if r.status_code >= 400:
@@ -82,15 +100,14 @@ class Remote:
             try:
                 r = session().get(self.cdn, headers={"Range": f"bytes={a}-{b - 1}"}, timeout=120)
             except requests.RequestException:
-                time.sleep(min(60, 5 * (k + 1)))
+                METER.nap(min(60, 5 * (k + 1)))
                 continue
-            if r.status_code == 206:
-                with METER.lock:
-                    METER.total += len(r.content)
+            if r.status_code == 206 and len(r.content) == b - a:  # a cut-off reply is retried
+                METER.add(len(r.content))
                 return r.content
             if r.status_code in (401, 403):  # signed link expired
                 self.resolve()
-            time.sleep(min(60, 2 * (k + 1)))
+            METER.nap(min(60, 2 * (k + 1)))
         raise IOError("range read failed " + self.url)
 
     def footer(self, cache, guess=60000):
@@ -274,6 +291,8 @@ def probe(rf, md, g):
     head = rf.get(col.data_page_offset, min(b, col.data_page_offset + 12000))
     i = n_dict = 0
     while col.data_page_offset + i < b:
+        if i + 200 > len(head) and col.data_page_offset + len(head) < b:  # more index pages than expected
+            head += rf.get(col.data_page_offset + len(head), min(b, col.data_page_offset + i + 60000))
         h, j = _struct(head, i)
         v2 = 8 in h
         if (h[8][4] if v2 else h[5][2]) == 0:
@@ -320,6 +339,21 @@ def one_text(rf, p, ids, sizes, acc):
             buf, hi = buf + rf.get(hi, n), n
 
 
+def own_dead_lock(lock, name):
+    """True only for a lock this program left behind when it was killed."""
+    try:
+        m = re.match(re.escape(name) + r" pid=(\d+)", open(os.path.join(lock, "owner.txt")).read())
+        return (
+            bool(m)
+            and m.group(1)
+            not in subprocess.run(
+                ["tasklist", "/FI", f"PID eq {m.group(1)}", "/NH"], capture_output=True, text=True
+            ).stdout
+        )
+    except OSError:
+        return False
+
+
 def acquire(lock, name):
     while True:
         try:
@@ -328,6 +362,9 @@ def acquire(lock, name):
                 f.write(f"{name} pid={os.getpid()} time={time.strftime('%Y-%m-%d %H:%M:%S')}")
             return
         except FileExistsError:
+            if own_dead_lock(lock, name):
+                shutil.rmtree(lock, ignore_errors=True)
+                continue
             print("lock busy", time.strftime("%H:%M"), flush=True)
             time.sleep(20)
 
@@ -386,8 +423,8 @@ def run(deals, out, cache, cap_mb, lock, seed=5):
         try:
             return plan_file(*item, cache)
         except Exception as e:
-            count["error"] += 1
-            print("error", item[0], repr(e)[:200], flush=True)
+            count["unplanned" if isinstance(e, TurnOver) else "error"] += 1
+            print("not located yet", item[0], repr(e)[:120], flush=True)
             return []
 
     remotes = {}
@@ -410,8 +447,8 @@ def run(deals, out, cache, cap_mb, lock, seed=5):
             os.replace(tmp, os.path.join(out, w["acc"] + ".gz"))
             count["ok"] += 1
         except Exception as e:
-            count["error"] += 1
-            print("error", repr(e)[:200], flush=True)
+            count["left" if isinstance(e, TurnOver) else "error"] += 1
+            print("will retry", w["acc"], repr(e)[:120], flush=True)
         if count["ok"] % 10 == 0:
             print(
                 dict(count),
@@ -422,8 +459,13 @@ def run(deals, out, cache, cap_mb, lock, seed=5):
                 flush=True,
             )
 
+    def save(total):
+        with open(spent_file, "w") as f:
+            f.write(str(spent + total))
+
     acquire(lock, "best-and-final")
     t0 = time.time()
+    METER.stop_at, METER.save = t0 + MAX_TURN, save
     try:
         listing = os.path.join(cache, "files.json")
         if not os.path.exists(listing):
@@ -450,7 +492,7 @@ def run(deals, out, cache, cap_mb, lock, seed=5):
                 "MB",
                 flush=True,
             )
-            if not count["unplanned"] and not count["error"]:
+            if not count["unplanned"]:
                 later = dict(zip(deals.acc, deals.later))
                 have = {f[:-3] for f in os.listdir(out)}
                 found = [w for w in found if w["acc"] not in have]
