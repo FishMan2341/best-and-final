@@ -1,12 +1,13 @@
-// Plays the whole game with keys, mouse and touch and checks every offer at four widths.
-//   node sitegen/play.mjs <folder for screenshots> <keys|mouse|fit|plain>      each part runs on its own
+// Plays the front page and the whole game with keys, mouse and touch and checks every offer at four widths.
+//   node sitegen/play.mjs <folder for screenshots> <front|keys|mouse|fit|plain>      each part runs on its own
+//   "front" takes a list of widths too, such as front 390,1440, so that two can run side by side
 import { fileURLToPath } from "node:url";
 import { open, serve } from "./browser.mjs";
 
-const [dir, part] = process.argv.slice(2);
+const [dir, part, only = ""] = process.argv.slice(2);
 // set SITE_URL to test a published copy instead of the local files
 const s = process.env.SITE_URL ? { url: process.env.SITE_URL, close() {} } : await serve(fileURLToPath(new URL("../site", import.meta.url)));
-const p = await open("play-" + part);
+const p = await open("play-" + part + only);
 const bad = [];
 const ok = (v, what) => v || bad.push(what);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -25,7 +26,7 @@ async function round(say, press) {
 async function keys() {
   await p.size(1440, 900);
   await p.reducedMotion(true);
-  await p.goto(s.url);
+  await p.goto(s.url + "details/");
   let right = 0, dull = 0, n = await p.eval(`document.querySelectorAll("#drawn .claim").length`);
   for (let i = 0; i < n; i++) {
     const say = i % 3 ? "not" : "raised";
@@ -39,7 +40,7 @@ async function keys() {
   const end = await p.eval(`[document.querySelector(".big").textContent,document.querySelector(".told").textContent]`);
   ok(end[0] === `${right} of ${n}` && end[1].includes(`${dull} of ${n}`), "end: " + end);
   await p.shot(dir + "/desktop-1440-score.png");
-  await p.goto(s.url);
+  await p.goto(s.url + "details/");
   const stops = [];
   for (let i = 0; i < 10; i++) {
     await p.key("Tab");
@@ -51,7 +52,7 @@ async function keys() {
 
 async function mouse() {
   await p.size(390, 844, true);
-  await p.goto(s.url);
+  await p.goto(s.url + "details/");
   await p.click("[data-set=picked]");
   const n = await p.eval(`document.querySelectorAll("#picked .claim").length`);
   ok(await p.eval(`document.querySelector(".note").offsetHeight>0`), "hand-picked label missing");
@@ -75,7 +76,7 @@ async function fit() {
   await p.reducedMotion(true);
   for (const [w, h, phone] of SIZES) {
     await p.size(w, h, phone);
-    await p.goto(s.url);
+    await p.goto(s.url + "details/");
     await p.shot(`${dir}/start-${w}.png`);
     await p.click("[data-say=raised]");
     await p.eval(`scrollTo({top:0,behavior:"instant"})`);
@@ -109,7 +110,7 @@ async function fit() {
 async function plain() {
   await p.scripts(false);
   await p.size(390, 844, true);
-  await p.send("Page.navigate", { url: s.url });
+  await p.send("Page.navigate", { url: s.url + "details/" });
   await wait(1500);
   await p.shot(dir + "/no-javascript-390.png");
   await p.scripts(true);
@@ -119,8 +120,55 @@ async function plain() {
   ok(o, "the switch does not show the answer without JavaScript");
 }
 
+// The short page: four rounds at every size, nothing cut off, every screen at least one screen tall, then the shots.
+async function front() {
+  const answers = await (async () => (await p.goto(s.url), p.eval(`JSON.parse(document.getElementById("data").textContent).rounds.map(r=>r.up)`)))();
+  for (const [w, h, phone] of [[360, 780, true], [390, 844, true], [768, 1024, true], [1440, 900, false], [1920, 1080, false]]) {
+    if (only && !only.split(",").includes(String(w))) continue;
+    await p.size(w, h, phone, phone ? 2 : 1);
+    await p.reducedMotion(true);
+    await p.goto(s.url);
+    await p.eval(`Promise.all([...document.images].map(i=>(i.loading="eager",i.decode())))`);
+    await p.shot(`${dir}/first-${w}.png`);
+    const look = async (when) => (await p.eval(`(()=>{const bad=[],W=innerWidth;
+      if(document.documentElement.scrollWidth>W)bad.push("sideways scroll");
+      document.querySelectorAll("h1,h2,p,b,button,a").forEach(n=>{if(!n.offsetParent||!n.textContent.trim())return;const q=document.createRange();q.selectNodeContents(n);const r=q.getBoundingClientRect();if(r.right>W-8||r.left<8)bad.push("off screen: "+n.textContent.slice(0,40))});
+      const box=[...document.querySelectorAll(".tops")].forEach(t=>{const [a,b]=[...t.querySelectorAll("b")].map(n=>{const q=document.createRange();q.selectNodeContents(n);return q.getBoundingClientRect()});if(a.right>b.left-6)bad.push("prices touch")});
+      document.querySelectorAll("button,.cue").forEach(n=>{if(n.offsetParent&&n.getBoundingClientRect().height<40)bad.push("small target")});
+      return bad})()`)).forEach((x) => bad.push(`${w} ${when}: ${x}`));
+    await look("start");
+    const lit = await p.eval(`[".up",":not(.up)"].map(q=>[...document.querySelectorAll(".marks i"+q)].filter(n=>n.offsetHeight>=8&&n.offsetWidth>=8).length)`);
+    ok(`${lit[0]} of ${lit[0] + lit[1]}` === (await p.eval(`document.querySelector(".huge").textContent`)), `${w} marks you can see: ${lit}`);
+    for (let i = 0; i < answers.length; i++) {
+      const before = await p.eval(`document.getElementById("play").offsetHeight`);
+      await p.click(`[data-say=${i % 2 ? "stay" : "up"}]`);
+      const got = await p.eval(`({t:document.getElementById("told").textContent,f:document.activeElement.id,h:document.getElementById("play").offsetHeight})`);
+      ok(got.t.startsWith((i % 2 === 0) === answers[i] ? "Right." : "Not this time."), `${w} round ${i}: ${got.t}`);
+      ok(got.t.includes(answers[i] ? "It went up." : "It stayed."), `${w} round ${i} wrong outcome`);
+      ok(got.f === "next", `${w} focus after an answer`);
+      ok(got.h === before || i === answers.length - 1, `${w} round ${i} jumps from ${before} to ${got.h}`);
+      await look("round " + i);
+      if (i === 1) {
+        await p.eval(`document.getElementById("play").scrollIntoView({behavior:"instant"})`);
+        await p.shot(`${dir}/play-${w}.png`);
+      }
+      if (i < answers.length - 1) await p.click("#next");
+    }
+    await p.click("#next");
+    await p.eval(`document.activeElement.blur();scrollTo({top:0,behavior:"instant"})`);
+    await p.shot(`${dir}/front-${w}.png`, true);
+    console.log(w, await p.eval(`[...document.querySelectorAll("header,section")].map(n=>(n.id||"hero")+" "+(n.offsetHeight/innerHeight).toFixed(2)).join(", ")`));
+  }
+  await p.goto("about:blank");
+  await p.goto(s.url + "#limits");
+  await wait(600);
+  ok(await p.eval(`location.pathname.endsWith("/details/")&&location.hash==="#limits"`), "old address #limits is lost");
+}
+
+// On a very busy computer, stop and close Chrome rather than hang. LIMIT is in seconds.
+const late = new Promise((_, no) => setTimeout(() => no(new Error("ran out of time")), 1000 * (process.env.LIMIT || 240)).unref());
 try {
-  await { keys, mouse, fit, plain }[part]();
+  await Promise.race([{ front, keys, mouse, fit, plain }[part](), late]);
 } catch (err) {
   bad.push(err.message);
 }

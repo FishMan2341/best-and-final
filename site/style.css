@@ -56,6 +56,8 @@ display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relat
 
 /* the game */
 .play{background:var(--mint);padding:clamp(6px,1vw,14px) 0 clamp(36px,3.4vw,52px);overflow-x:clip}
+.back{font-size:16px;color:var(--ink2);margin-bottom:10px}
+.back a{display:inline-block;padding:4px 0}
 .ask{display:flex;justify-content:space-between;align-items:flex-start;gap:20px 48px}
 .ask h1{max-width:20em}
 .sets{display:flex;flex:none;gap:22px;padding-top:6px}

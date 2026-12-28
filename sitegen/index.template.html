@@ -3,190 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Best and Final: does a final offer get raised?</title>
-<meta name="description" content="When a buyer in a takeover says its price is final, it later offers more about one time in four. Guess how {{SETS['random']['claims']}} real offers turned out.">
+<title>Best and Final: {{LINE}}</title>
+<meta name="description" content="{{STORY}}">
 <meta name="theme-color" content="#c4e6cb">
+<script>/^#(game|drawn|picked|claim-\d+|finding|stories|limits)$/.test(location.hash)&&location.replace("details/"+location.hash)</script>
 <link rel="canonical" href="{{URL}}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{URL}}">
-<meta property="og:title" content="The buyer said this price was final. Did it later offer more?">
-<meta property="og:description" content="Real takeover offers, read from SEC filings. Guess which ones were raised.">
+<meta property="og:title" content="{{LINE}}">
+<meta property="og:description" content="{{STORY}}">
 <meta property="og:image" content="{{URL}}share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Roche called {{usd(SPARK['price_then'])}} a share its best and final price for Spark Therapeutics. The same day it offered {{usd(SPARK['next_higher_price'])}} and signed.">
+<meta property="og:image:alt" content="{{SHARE_ALT}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js")</script>
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="front.css">
 </head>
 <body>
-<a class="skip" href="#game">Skip to the game</a>
-<header class="wrap head">
-<a class="mark" href="#top" aria-label="Best and Final, top of page">Best and <span>Final</span></a>
-<nav aria-label="Page">
-<a href="#finding">Finding</a><a href="#stories">Stories</a><a href="#limits">Limits</a><a href="{{REPO}}">Code</a>
-</nav>
+<header class="hero">
+<img src="img/auctioneer.jpg" srcset="img/auctioneer-800.webp 800w, img/auctioneer-1300.webp 1300w, img/auctioneer-2000.webp 2000w" sizes="(orientation:portrait) 100vw, 66vw" width="800" height="1199" fetchpriority="high" alt="An old photo of an auctioneer at a horse sale. He shouts for more, with one hand high in the air.">
+<div class="wrap">
+<p class="name">Best and <span>Final</span></p>
+<h1>{{LINE.replace("1 in ", "1&nbsp;in&nbsp;")}}</h1>
+<a class="cue" href="#story">Scroll</a>
+</div>
 </header>
-<main id="top">
+<main>
+<section class="white" id="story" aria-labelledby="h-story"><div class="wrap">
+<h2 id="h-story"><span>{{money(SPARK['price_then'])}} was final.</span> <span>Then it was {{money(SPARK['next_higher_price'])}}.</span></h2>
+<p class="lead">In {{SPARK['date'][:4]}}, Roche called {{money(SPARK['price_then'])}} a share its best and final offer for Spark, a drug company. A rival was bidding too, so Spark asked both to try once more.</p>
+<div class="stage" id="spark" style="--p:{{STEP}}">
+<div class="tops"><b>{{money(SPARK['price_then'])}}</b><div><b>{{money(SPARK['next_higher_price'])}}</b><i></i></div></div>
+<div class="rule"></div>
+<div class="labs"><p>Called final</p><p>Signed the same day</p></div>
+</div>
+</div></section>
 
-<section class="play" id="game" aria-labelledby="h1">
-<div class="wrap">
-<div class="ask">
-<h1 id="h1">A takeover buyer says this price is final. Does it offer more later?</h1>
-<div class="sets" role="group" aria-label="Which offers to play" hidden>
-<button type="button" data-set="drawn" aria-pressed="true">{{SETS['random']['claims']}} drawn at random</button>
-<button type="button" data-set="picked" aria-pressed="false">{{SETS['highlight']['claims']}} picked by hand</button>
+<section class="mint" id="play" aria-labelledby="h-play"><div class="wrap">
+<h2 id="h-play">Did the price go up?</h2>
+<p class="lead" id="say" tabindex="-1"></p>
+<div class="stage" id="round">
+<div class="tops"><b id="then"></b><div><b id="after"></b><i></i></div></div>
+<div class="rule"></div>
+<div class="labs"><p>Called final</p><p id="lab"></p></div>
 </div>
+<div class="act">
+<div class="pick" id="pick"><button type="button" data-say="up">It went up</button><button type="button" data-say="stay">It stayed</button></div>
+<p id="told" role="status"></p>
+<button type="button" id="next" hidden></button>
 </div>
-<div class="set" id="drawn" data-raised="{{SETS['random']['raised']}}">
-{{game(drawn_order())}}
+</div></section>
+
+<section class="blue" id="count" aria-labelledby="h-count"><div class="wrap">
+<h2 id="h-count" class="huge">{{H['raised']}} of {{H['claims']}}</h2>
+<div class="marks" role="img" aria-label="{{H['claims']}} marks, {{H['raised']}} of them raised">{{GRID}}</div>
+<div class="pair">
+<p class="lead">That is how often the winning buyer said “final” and later offered more. We read how {{H['deals']}} US companies were sold for cash.</p>
+<p class="lead">Most raises were small. The middle one was {{CENTS}} cents a share. Spark is older, so it is not counted here.</p>
 </div>
-<div class="set" id="picked" data-raised="{{SETS['highlight']['raised']}}">
-<p class="note">Picked by hand because they make good stories. {{SETS['highlight']['raised']}} of these {{SETS['highlight']['claims']}} were raised, far more than in the full count.</p>
-{{game(picked_order())}}
+</div></section>
+
+<section class="white" id="gaps" aria-labelledby="h-gaps"><div class="wrap">
+<h2 id="h-gaps">We can’t see the deals that died.</h2>
+<div class="seen">
+<div><p>Signed</p><i></i><p>We could read it</p></div>
+<div class="gone"><p>Walked away</p><i></i><p>Nothing to read</p></div>
 </div>
-<div class="done" hidden>
-<p class="big" tabindex="-1"></p>
-<p class="told"></p>
+<div class="pair">
+<p class="lead">If a buyer said “final” and left, we have no papers on it. So we can’t say how often “final” is true.</p>
+<p class="lead">AI read the papers. No person has checked its work.</p>
 </div>
-<div class="controls" hidden>
-<div class="guess">
-<p id="q">Did this buyer later offer more?</p>
-<div class="two" role="group" aria-labelledby="q">
-<button type="button" class="btn more" data-say="raised">Yes, offered more</button>
-<button type="button" class="btn same" data-say="not">No, not raised</button>
+</div></section>
+
+<section class="mint who" id="who" aria-labelledby="h-who"><div class="wrap">
+<h2 id="h-who">Who could use it?</h2>
+<p class="lead">People who sell companies, and people who invest in them. When a buyer says “final,” they have a real number to start from.</p>
 </div>
-<p class="keys">Left and right arrow keys work too.</p>
-</div>
-<div class="after" hidden>
-<button type="button" class="btn next">Next offer</button>
-<button type="button" class="btn alt" hidden></button>
-</div>
-<div class="score">
-<p class="you" role="status"></p>
-<div class="tally" aria-hidden="true"></div>
-</div>
-</div>
-</div>
+<img src="img/crowd.jpg" srcset="img/crowd-900.webp 900w, img/crowd-1600.webp 1600w, img/crowd-2600.webp 2600w" sizes="(orientation:portrait) 160vw, 100vw" width="900" height="316" loading="lazy" alt="Men in wide hats sit close together at the horse sale and watch.">
 </section>
 
-<section class="finding" id="finding" aria-labelledby="h-finding">
-<div class="wrap">
-<h2 id="h-finding">About one final price in four was raised</h2>
-<div class="lede"><p>{{e(S['main_sentence'])}}</p></div>
-<figure>
-<figcaption>Every mark is one price a winning buyer called final, by the year of the filing. The lifted ones were raised.</figcaption>
-<div class="marks">{{marks()}}</div>
-</figure>
-<p class="foot">The other {{H['not_raised']}} are not raised, which is a narrow thing to say. {{e(S['not_raised_means'])}}</p>
-</div>
-</section>
-
-<section class="count" aria-labelledby="h-count">
-<div class="wrap split">
-<div class="text">
-<h2 id="h-count">The rate under other ways of counting</h2>
-<p>{{e(D['plain_range'])}}</p>
-<p>The {{round(next(w['rate_pct'] for w in D['ways'] if w['name'].startswith('Last')))}}% needs explaining. A buyer that raises a final price often calls the new one final too. Count only the last one in each deal and most of the raised ones drop out.</p>
-<p>Saying it would not pay more was no firmer or softer than calling a price final. {{W['wording']['rows'][0]['raised']}} of {{W['wording']['rows'][0]['claims']}} prices called best, final or last were raised, and {{W['wording']['rows'][1]['raised']}} of {{W['wording']['rows'][1]['claims']}} refusals to go higher, counting all bidders.</p>
-</div>
-<table class="ways">
-<caption>Share later raised, with the {{LEVEL}}% interval under it.<span class="wide"> The lines show the same intervals, from zero to {{AXIS}}%.</span></caption>
-<thead class="vh"><tr><th scope="col">Way of counting</th><td></td><th scope="col">Share raised</th></tr></thead>
-<tbody>{{ways()}}</tbody>
-</table>
-</div>
-</section>
-
-<section class="versus" aria-labelledby="h-versus">
-<div class="wrap split">
-<div class="text">
-<h2 id="h-versus">Final offers against ordinary ones</h2>
-<p>The winning buyers raised most of their ordinary offers at some point. They raised far fewer of the offers they called final.</p>
-<p>That does not mean the word holds a price in place. Buyers say final when they are close to their limit anyway.</p>
-</div>
-<div class="bars">
-{{bars()}}
-<p class="small">A program read these offers and matched them to the final prices, so the counts differ from {{H['raised']}} of {{H['claims']}}. Counting an offer as final only if the buyer had said so by that day gives {{pct(S['final_versus_other_offers']['timing_check']['called_final']['raised_pct'])}} against {{pct(S['final_versus_other_offers']['timing_check']['other_offers']['raised_pct'])}}.</p>
-<details><summary>Offers later raised, by round</summary>
-<table class="data rounds"><thead><tr><th scope="col">Round</th><th scope="col">Called final</th><th scope="col">Other offers</th></tr></thead><tbody>{{rounds()}}</tbody></table>
-<p class="small">Several of these groups are small.</p>
-</details>
-</div>
-</div>
-</section>
-
-<section class="size" aria-labelledby="h-size">
-<div class="wrap">
-<div class="split">
-<div class="text"><h2 id="h-size">A typical first raise was {{round(100 * R['first_step']['dollars']['median'])}} cents a share</h2></div>
-<div class="text"><p>That is the median, or {{plain(R['first_step']['percent']['median'])}}% on top of the price called final. The median wait was {{plain(R['days']['median'])}} days, and {{word(R['days']['same_day'])}} of the raises came the same day. The smallest was {{round(100 * R['first_step']['dollars']['low'])}} cent and the largest {{usd(R['first_step']['dollars']['high'])}}.</p></div>
-</div>
-<figure>
-<figcaption>The {{R['claims']}} raises, from {{R['deals']}} deals, in order of size. Each step is the first raise as a share of the price called final.</figcaption>
-<div class="steps" role="img" aria-label="{{R['claims']}} steps from {{plain(R['first_step']['percent']['low'])}}% to {{plain(R['first_step']['percent']['high'])}}%. The table below lists them.">{{raise_steps()}}<span class="ref" style="--p:{{R['first_step']['percent']['median']}}"></span><span class="hi">{{plain(R['first_step']['percent']['high'])}}%</span></div>
-<p class="tip" aria-hidden="true" data-rest="Point at or tap a step to see the deal. The dashed line is the median, {{plain(R['first_step']['percent']['median'])}}%.">The dashed line is the median, {{plain(R['first_step']['percent']['median'])}}%.</p>
-</figure>
-<details><summary>Table of the {{R['claims']}} raises</summary>
-<div class="scroll" tabindex="0" role="region" aria-label="Table of raises"><table class="data"><thead><tr><th scope="col">Company and buyer</th><th scope="col">Called final</th><th scope="col">Next price</th><th scope="col">Step</th><th scope="col">Days</th><th scope="col">Signed at</th><th scope="col">Just before the raise</th></tr></thead><tbody>{{raise_table()}}</tbody></table></div>
-</details>
-<div class="split before">
-<h3>What came just before the {{R['claims']}} raises</h3>
-<div><ul>{{before()}}</ul><p class="small">{{e(R['caution'])}} So this is not the odds that pushing back works.</p></div>
-</div>
-</div>
-</section>
-
-<section class="stories" id="stories" aria-labelledby="h-stories">
-<div class="wrap">
-<div class="split"><h2 id="h-stories">Five offers, step by step</h2>
-<p class="key">The long double line is the price the buyer called final. Blue is what it added. All five are drawn to one scale, the same as in the game, so a small raise looks small.</p></div>
-{{"".join(story(i) for i in range(1, 6))}}
-</div>
-</section>
-
-<section class="limits" id="limits" aria-labelledby="h-limits">
-<div class="wrap">
-<h2 id="h-limits">Limits of this count</h2>
-<div class="split">
-<h3>What it covers</h3>
-<ul>{{limits()}}</ul>
-</div>
-<div class="split">
-<h3>The {{C['deals_listed'] - C['read']}} filings we did not read</h3>
-<div><p>{{C['skipped']}} were skipped and {{C['not_in_copy']}} were missing from the copy we used. {{e(C['why_some_were_skipped'])}}</p><p>{{e(C['gaps'])}} {{e(C['does_it_matter'])}}</p></div>
-</div>
-<div class="split">
-<h3>The forecast we dropped</h3>
-<div><p>We also built a model to forecast which offers would be raised. It passed its tests with a leak in them. Some offers were marked final because of something the buyer said on a later day, which nobody could have known at the time.</p>
-<p>With the leak closed, the model scored {{FC['model'][0]}} on the main test and a simple rule scored {{FC['simple_rule'][0]}}. A coin flip is {{F['unit'].split('AUC: ')[1].split(' ')[0]}} and a perfect score is {{F['unit'].split('coin flip, ')[1].split(' ')[0]}}. The gap could be anywhere from {{str(FC['model_minus_simple_rule'][1]).replace('-', '−')}} to {{FC['model_minus_simple_rule'][2]}}, so we can't say the model beats the rule. There is no forecast on this page.</p></div>
-</div>
-<div class="split">
-<h3>What it doesn't say</h3>
-<div><p>A higher price after a final one is normal bargaining, and often a rival had appeared or the seller had asked for more. Nothing here suggests that any buyer lied.</p><p>This is not investment advice.</p></div>
-</div>
-<div class="split">
-<h3>Earlier work</h3>
-<div><ul>{{prior()}}</ul><p>{{e(L['prior_work_sentence'])}} That is not the same as being first.</p></div>
-</div>
-<details class="all"><summary>All {{len(CLAIMS)}} checked claims, with their filings</summary>
-<p class="small">{{e(W['claims']['notice'])}} {{word(SETS['not_featured']['claims']).capitalize()}} are left out of the game: true as worded, but poor examples.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Table of claims"><table class="data"><thead><tr><th scope="col">Company and buyer</th><th scope="col">Date</th><th scope="col">Price named</th><th scope="col">Afterwards</th><th scope="col">Set</th><th scope="col">Source</th></tr></thead><tbody>{{all_claims()}}</tbody></table></div>
-</details>
-</div>
-</section>
+<section class="white last" id="more" aria-labelledby="h-more"><div class="wrap">
+<h2 id="h-more"><a href="details/">See all the details</a></h2>
+<p class="lead">A game with {{SETS['random']['claims']}} rounds, every number and every limit.</p>
+</div></section>
 </main>
-
-<footer>
-<div class="wrap">
-<p>The offers are described in our words, from the diary of the talks in each filing. An AI model did the reading, and AI agents did the research and coding.</p>
-<p>{{" ".join(e(x) for x in L['credits'])}}</p>
-<p><a href="{{REPO}}">Code, rules and labels on GitHub</a></p>
-</div>
-</footer>
+<footer><div class="wrap">
+<p>AI agents did the research and coding. This is not investment advice.</p>
+<p>Photos: a Texas horse sale in {{FRONT['photo_year']}}, by <a href="https://www.loc.gov/item/2017741448/">Russell Lee, Library of Congress</a>. It has no link to these deals. <a href="{{REPO}}">See the code</a>.</p>
+</div></footer>
+<script type="application/json" id="data">{{ROUNDS}}</script>
+<script src="front.js"></script>
 </body>
 </html>

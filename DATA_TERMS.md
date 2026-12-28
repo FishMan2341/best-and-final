@@ -18,6 +18,16 @@ Read on 2026-12-28. This is a careful reading, not legal advice.
 
 - Our own short paraphrases of what a buyer said, with the link and section name.
 
+## Photos on the short page
+
+Both are by Russell Lee, 1939, from the Farm Security Administration collection at the Library of Congress, which lists them as public domain
+with no known restrictions. They show a horse sale in Eldorado, Texas, and have nothing to do with any deal in the data.
+
+- [Auctioneer at horse sale](https://www.loc.gov/item/2017741448/), LC-USF33-012537-M3
+- [Spectators at a horse sale](https://www.loc.gov/item/2017741450/), LC-USF33-012524-M2
+
+We cropped them and printed them in two colours ([sitegen/photos.py](sitegen/photos.py)). Nothing in them was moved, added or removed.
+
 ## Quotes: none for now
 
 No quote is published. Early commits contain short excerpts from public SEC filings; they were read through the mirrors named above and not checked against sec.gov. If one is wanted later, take it from the SEC:

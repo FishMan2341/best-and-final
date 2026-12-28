@@ -1,0 +1,26 @@
+{
+  "note": "Words for the four rounds on the front page. Ids are from web/claims.json. {then}, {next}, {signed} and {step} are filled in from there by build.py.",
+  "photo_year": 1939,
+  "rounds": [
+    {
+      "id": 38,
+      "say": "Elon Musk offered {then} a share for Twitter. He called it best and final.",
+      "end": "He tried to pull out later, but he paid {signed}."
+    },
+    {
+      "id": 26,
+      "say": "Two firms offered {then} a share for Consolidated Communications. They called it final.",
+      "end": "The company asked for {step} cents more, and got it."
+    },
+    {
+      "id": 28,
+      "say": "Johnson & Johnson offered {then} a share for Shockwave Medical. It called that final.",
+      "end": "They signed at {signed} about two weeks later."
+    },
+    {
+      "id": 30,
+      "say": "Sycamore offered {then} a share for the clothing chain Chico’s. It called that final.",
+      "end": "They signed at {signed} that night."
+    }
+  ]
+}

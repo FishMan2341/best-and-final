@@ -1,6 +1,16 @@
 # Best and Final
 
-When a buyer says "this is our best and final offer", how often does it later pay more?
+**About 1 in 4 "final" offers went up.**
+
+[![An auctioneer shouts for more, with one hand in the air. The words beside him say: About 1 in 4 "final" offers went up.](site/share.png)](https://fishman2341.github.io/best-and-final/)
+
+When a company is for sale, a buyer often says "this is our final price." We read how 92 US companies were sold for cash.
+The winning buyers said a price was final, or that they would go no higher, 110 times. They later offered more after 26 of them. Most raises were small.
+We only see deals that got signed: if a buyer walked away, there was nothing to read. AI did the reading, and no person has checked its work.
+
+[See it and try it](https://fishman2341.github.io/best-and-final/), or [go straight to the details](https://fishman2341.github.io/best-and-final/details/).
+
+## The technical part
 
 Companies that agree to be bought publish a diary of the talks. This project reads those diaries, finds the moments when a buyer
 said its price was final, and checks what the same buyer did next.
@@ -20,7 +30,7 @@ An audit then found that both forecast tests had passed with a leak. Corrected, 
 - [posttest/](posttest): everything computed after the test, with its code
 - [game/](game): 39 checked claims for a guessing game, in our own words
 - [web/](web): the numbers for a site, with a guide to each field
-- [site/](site): the page itself, built from `web/` by [sitegen/](sitegen)
+- [site/](site): the short page and the full page in `site/details/`, built from `web/` by [sitegen/](sitegen)
 - [DATA_TERMS.md](DATA_TERMS.md): where the filings came from and what may be published
 
 ## Run it

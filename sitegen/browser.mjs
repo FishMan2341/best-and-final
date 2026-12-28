@@ -6,7 +6,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { constants, setPriority, tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
 
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2" };
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 
 export async function serve(root) {
@@ -36,7 +36,7 @@ export async function open(profile = "a") {
       const u = t.match(/ws:\/\/\S+/);
       if (u) ok(u[0]);
     });
-    setTimeout(() => no(new Error("Chrome did not start: " + t)), 20000).unref();
+    setTimeout(() => no(new Error("Chrome did not start: " + t)), 60000).unref();
   });
   const sock = new WebSocket(ws);
   await new Promise((ok) => (sock.onopen = ok));

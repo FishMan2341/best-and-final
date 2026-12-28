@@ -1,4 +1,4 @@
-"""Builds site/index.html and the picture and video page from web/*.json.
+"""Builds the front page, the details page and the picture and video page from web/*.json.
 
     python sitegen/build.py            writes the files
     python sitegen/build.py --check    fails if the committed files differ from a fresh build
@@ -318,12 +318,53 @@ LEVEL = re.search(r"(\d+)% interval", S["main_sentence"]).group(1)
 FC = F["cleaned_offers_main_test"]["corrected"]
 SPARK = next(c for c in CLAIMS if c["story_rank"] == 1)
 STEP = round(100 * (SPARK["next_higher_price"] - SPARK["price_then"]) / SPARK["price_then"], 3)
-PIC_H = round(10.4 * STEP, 1)  # height of the step in the picture
 GRID = "".join(f'<i class="{"up" if i < H["raised"] else ""}"></i>' for i in range(H["claims"]))
 INTERVAL = re.search(r"interval (\d+% to \d+%)", S["main_sentence"]).group(1)
 assert "about one in four" in S["main_sentence"]
 assert SETS["random"] == {"claims": len(in_set("random")), "raised": sum(c["outcome"] == "raised" for c in in_set("random"))}
 assert SETS["highlight"] == {"claims": len(in_set("highlight")), "raised": sum(c["outcome"] == "raised" for c in in_set("highlight"))}
+
+
+# ---------- the front page ----------
+
+FRONT = json.loads((HERE / "front.json").read_text(encoding="utf-8"))
+
+
+def money(x):
+    """91.0 -> $91, 114.5 -> $114.50"""
+    return f"${x:,.0f}" if x == int(x) else usd(x)
+
+
+ONE_IN = round(H["claims"] / H["raised"])
+CENTS = round(100 * R["first_step"]["dollars"]["median"])
+LINE = f"About 1 in {ONE_IN} “final” offers went up."
+STORY = (
+    f"Roche called {money(SPARK['price_then'])} a share its best and final offer for Spark, a drug company. "
+    f"The same day, it signed at {money(SPARK['signed_price'])}."
+)
+SHARE_ALT = f"An auctioneer shouts for more, with one hand in the air. The words beside him say: {LINE}"
+assert SPARK["date"] == next(p["date"] for p in SPARK["price_path"] if p["event"] == "signed")
+assert SPARK["signed_price"] == SPARK["next_higher_price"]
+
+
+def front_rounds():
+    out = []
+    for r in FRONT["rounds"]:
+        c = BY_ID[r["id"]]
+        up = c["outcome"] == "raised"
+        assert c["period"] == "2022-2024" and c["signed_by_this_buyer"] and (c["signed_price"] > c["price_then"]) == up
+        gap = c["signed_price"] - c["price_then"]
+        fields = dict(then=money(c["price_then"]), signed=money(c["signed_price"]), step=f"{100 * gap:.0f}")
+        out.append(
+            dict(id=c["id"], say=r["say"].format(**fields), end=r["end"].format(**fields), up=up, then=fields["then"], after=fields["signed"], step=round(100 * gap / c["price_then"], 3))
+        )
+    ups = sum(r["up"] for r in out)
+    assert len(out) == ONE_IN * ups  # the picked rounds keep the mix of the full count
+    close = f"We picked these {word(len(out))}. {word(ups).capitalize()} went up, about the same mix as our full count."
+    return json.dumps(dict(rounds=out, close=close), ensure_ascii=False).replace("<", "\\u003c")
+
+
+ROUNDS = front_rounds()
 
 
 def fill(text):
@@ -333,6 +374,7 @@ def fill(text):
 
 OUT = {
     HERE / "index.template.html": ROOT / "site" / "index.html",
+    HERE / "details.template.html": ROOT / "site" / "details" / "index.html",
     HERE / "media.template.html": HERE / "media.html",
 }
 

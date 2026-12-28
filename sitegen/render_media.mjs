@@ -14,16 +14,19 @@ const at = s.url + "sitegen/media.html";
 if (what !== "video") {
   await p.size(1200, 1500);
   await p.goto(at + "#picture");
-  await p.shot(`${dir}/best-and-final-roche-1200x1500.png`);
+  await p.eval("Promise.all([...document.images].map(i=>i.decode()))");
+  await p.shot(`${dir}/best-and-final-line-1200x1500.png`);
   await p.goto("about:blank");
   await p.size(1200, 630);
   await p.goto(at + "#share");
+  await p.eval("Promise.all([...document.images].map(i=>i.decode()))");
   await p.shot(root + "site/share.png");
 }
 if (what !== "stills") {
   await p.size(1080, 1350);
   await p.goto("about:blank");
   await p.goto(at + "#video");
+  await p.eval("Promise.all([...document.images].map(i=>i.decode()))");
   const fps = 30, n = (await p.eval("LENGTH")) * fps;
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "png", "-i", "-", "-an", "-c:v", "libx264", "-threads", "2", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", `${dir}/best-and-final-roche-1080x1350.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
   setPriority(ff.pid, constants.priority.PRIORITY_LOW);
