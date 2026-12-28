@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Best and Final: picture, video and share image</title>
+<link rel="icon" href="/site/favicon.svg"><link rel="stylesheet" href="/site/style.css">
+<style>
+/* #picture 1200x1500, #share 1200x630, #video 1080x1350. The video is a pure function of time: seek(seconds). */
+html,body{height:100%;overflow:hidden}
+body::before{display:none}
+.art{display:none;position:absolute;left:0;top:0;background:var(--mint);overflow:hidden;color:var(--ink)}
+.art h1{letter-spacing:-.02em;text-wrap:balance}
+.art .price{font:600 var(--s)/.86 var(--fig);font-variation-settings:"opsz" 18;padding:0 0 .13em;position:absolute}
+.line{position:absolute;left:0;right:0;border:solid var(--ink);border-width:6px 0;height:17px}
+.block{position:absolute;background:var(--blue)}
+.lab{position:absolute;font-size:30px;line-height:1.3}
+.lab b{display:block}
+.grid{display:grid;grid-template-columns:repeat(22,1fr);gap:20px 10px}
+.grid i{height:18px;border:solid var(--pale);border-width:6px 0}
+.grid i.up{border-color:#fff}
+.url{font-weight:700}
+.wm{font:700 40px/1 var(--fig);white-space:nowrap}
+.wm span{border-bottom:8px double;padding-bottom:2px}
+
+#picture{width:1200px;height:1500px}
+#picture h1{position:absolute;left:64px;top:58px;width:1090px;font-size:69px;line-height:1.14}
+#picture .low{position:absolute;left:0;right:0;top:882px;bottom:0;background:var(--blue);color:#fff;padding:46px 64px}
+#picture h2{font-size:68px;margin-bottom:32px}
+#picture .grid{gap:16px 10px}
+#picture .fine{font-size:25px;line-height:1.38;margin-top:28px}
+#picture .base{position:absolute;left:64px;right:64px;bottom:46px;display:flex;justify-content:space-between;align-items:center;font-size:27px}
+
+#share{width:1200px;height:630px}
+#share h1{position:absolute;left:56px;top:44px;width:1088px;font-size:60px}
+
+#video{width:1080px;height:1350px}
+#video .hd{position:absolute;left:60px;top:64px;width:960px;font:600 84px/1.06 var(--fig);font-variation-settings:"opsz" 18;letter-spacing:-.02em;text-wrap:balance}
+#video .grid{position:absolute;left:60px;right:60px;top:600px;gap:32px 10px}
+#video .grid i{height:20px}
+#video .sub{position:absolute;left:60px;right:60px;font-size:36px;line-height:1.35}
+#video .white{color:#fff}
+#video .end{position:absolute;left:60px;right:60px;bottom:70px;display:flex;justify-content:space-between;align-items:center;font-size:31px}
+</style></head><body>
+
+<div class="art" id="picture">
+<h1>Roche called $91.00 a share final.<br>The same day, it offered $114.50.</h1>
+<b class="price" style="--s:160px;left:58px;top:606px">$91.00</b>
+<b class="price" style="--s:160px;left:600px;top:337.4px">$114.50</b>
+<i class="block" style="left:606px;right:64px;top:495.4px;height:268.6px"></i>
+<i class="line" style="top:764px"></i>
+<p class="lab" style="left:64px;top:792px"><b>Called best and final</b>for Spark, 22 February 2019</p>
+<p class="lab" style="left:606px;top:792px"><b>Offered and signed</b>$23.50 more (25.8%)</p>
+<div class="low">
+<h2>About one final price in four was raised</h2>
+<div class="grid"><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<p class="fine">26 of 110 prices called final by the winning buyers of 92 all-cash US public-company deals (95% interval 15% to 32%). Signed deals only, in filings from 2022 to 2024 that we could read. Spark is earlier and not one of the 110. AI models read the filings; no person has checked the labels.</p>
+<div class="base"><span class="wm">Best and <span>Final</span></span><span>Data: SEC EDGAR</span></div>
+</div>
+</div>
+
+<div class="art" id="share">
+<h1>The buyer said this price was final. Did it later offer more?</h1>
+<b class="price" style="--s:172px;left:50px;top:350px">$91.00</b>
+<i class="block" style="left:640px;right:0;top:277.3px;height:242.7px"></i>
+<i class="line" style="top:520px"></i>
+<span class="wm" style="position:absolute;left:56px;top:562px">Best and <span>Final</span></span>
+</div>
+
+<div class="art" id="video">
+<div id="s1">
+<p class="hd" id="h1a">Roche called $91.00 a share its final price for Spark</p>
+<p class="hd" id="h1b">The same day, it offered $114.50</p>
+<b class="price" id="p1" style="--s:158px;left:54px;top:904px">$91.00</b>
+<b class="price" id="p2" style="--s:158px;left:536px">$114.50</b>
+<i class="block" id="b1"></i>
+<i class="line" id="l1" style="top:1060px"></i>
+<p class="lab" style="left:60px;top:1100px;font-size:34px"><b>Called best and final</b>22 February 2019</p>
+<p class="lab" id="lab2" style="left:542px;top:1100px;font-size:34px"><b>Offered and signed</b>$23.50 more (25.8%)</p>
+</div>
+<div id="s2" class="white">
+<p class="hd" id="h2a">How often is a final price raised later?</p>
+<p class="hd" id="h2b">About one time in four</p>
+<p class="sub" id="c2a" style="top:420px">Each mark is a price that a winning buyer called final. There are 110.</p>
+<p class="sub" id="c2b" style="top:420px">26 of 110 were raised, in 92 signed all-cash US deals (95% interval 15% to 32%).</p>
+<div class="grid" id="g"><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<p class="sub" style="top:960px;font-size:31px">Filings from 2022 to 2024 that we could read. Spark is earlier and not in this count. AI models did the reading; no person has checked the labels.</p>
+</div>
+<div id="s3">
+<p class="hd">Most raises are small. The median first step was 25 cents, or 2.5%.</p>
+<i class="block" id="b3"></i>
+<i class="line" style="top:1060px"></i>
+<p class="lab" style="left:542px;top:1100px;font-size:34px"><b>2.5% more</b>on the same scale</p>
+<p class="lab" style="left:60px;top:1100px;font-size:34px"><b>Price called final</b></p>
+</div>
+<div class="end" id="end"><span class="wm">Best and <span>Final</span></span><span>Data: SEC EDGAR</span></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const art = $(location.hash.slice(1) || "picture");
+art.style.display = "block";
+const ramp = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+const STEP = 25.824, SMALL = 2.5, UNIT = 13.5, BASE = 1060, LENGTH = 16;
+const px = (n) => n.toFixed(1) + "px";
+const marks = [...$("g").children];
+function seek(t) {
+  const rise = ramp(t, 2.9, 4), flood = ramp(t, 6.3, 7), drain = ramp(t, 11.8, 12.5);
+  // the blue step grows until it fills the frame, then sinks back to the size of a median raise
+  $("h1a").style.opacity = 1 - ramp(t, 2.5, 2.8);
+  $("h1b").style.opacity = ramp(t, 2.8, 3.1);
+  const h = STEP * UNIT * rise, top = (BASE - h) * (1 - flood), bottom = BASE + (1350 - BASE) * flood;
+  Object.assign($("b1").style, { left: px(542 * (1 - flood)), right: "0px", top: px(top), height: px(rise ? bottom - top : 0), zIndex: flood ? 5 : 0 });
+  $("p2").style.top = px(BASE - 156 - h);
+  $("p2").style.opacity = $("lab2").style.opacity = ramp(t, 2.9, 3.2);
+  $("s1").style.display = t < 7 ? "block" : "none";
+  const two = t >= 7 && t < 12.5;
+  $("s2").style.display = two ? "block" : "none";
+  art.style.background = two && !drain ? "var(--blue)" : "";
+  const inn = ramp(t, 7, 7.3), out = 1 - ramp(t, 11.5, 11.8);
+  $("s2").style.opacity = inn * out;
+  const lift = (i) => ramp(t, 8.8 + i * 0.035, 9.1 + i * 0.035);
+  marks.forEach((m, i) => { const k = i < 26 ? lift(i) : 0; m.className = k > 0.5 ? "up" : ""; m.style.translate = `0 ${(-9 * k).toFixed(1)}px`; });
+  const sw = ramp(t, 8.5, 8.8);
+  $("h2a").style.opacity = $("c2a").style.opacity = 1 - ramp(t, 8.3, 8.55);
+  $("h2b").style.opacity = $("c2b").style.opacity = ramp(t, 8.55, 8.8);
+  $("s3").style.display = t >= 11.8 ? "block" : "none";
+  const h3 = SMALL * UNIT;
+  Object.assign($("b3").style, { right: "0px", left: px(542 * drain), top: px((BASE - h3) * drain), height: px((BASE - (BASE - h3) * drain) + (1350 - BASE) * (1 - drain)) });
+  $("s3").querySelector(".hd").style.opacity = ramp(t, 12.4, 12.8);
+  document.querySelectorAll("#s3 .lab, #s3 .line").forEach((n) => (n.style.opacity = ramp(t, 12.2, 12.6)));
+  $("end").style.color = (t >= 6.75 && t < 12.15) ? "#fff" : "";
+  $("end").style.zIndex = 6;
+  return art.outerHTML.length + [rise, flood, drain, inn, out, sw, ramp(t, 2.5, 3.2), ramp(t, 12.2, 12.8), ramp(t, 8.3, 10.3)].join();
+}
+seek(0);
+</script>
+</body></html>

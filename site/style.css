@@ -1,0 +1,239 @@
+/* In a ledger, a double line under a figure means it is final. Here the double line runs right across the page,
+   the price stands on it, and any extra money is a solid blue step on top. Blue means added money and nothing else.
+   Every step is drawn to one scale: --p is a percentage of the price called final, --u is the height of one percent. */
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--mint:#c4e6cb;--ink:#0d1a14;--ink2:#33473c;--blue:#1d2ce0;--pale:#8d97ff;--soft:#4a5a51;--track:#dfe7e1;--rule:#c9d3cc;
+--gut:clamp(20px,4.2vw,60px);--gap:clamp(64px,8.5vw,120px);--u:5px;
+--fig:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;--text:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 var(--text);overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,table{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,.price,.big,.mark,.yr p b,.bar b,.before li b{font-variation-settings:"opsz" 18!important}
+h1,h2{font-family:var(--fig);font-weight:600;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(27px,3.1vw,44px)}
+h2{font-size:clamp(32px,4.3vw,60px)}
+h3{font-size:19px;font-weight:700;line-height:1.3}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h3[tabindex]:focus,.big:focus{outline:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.small,small{font-size:15px;line-height:1.45;color:var(--soft)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:#fff;padding:12px 16px;z-index:9}
+.skip:focus{top:12px}
+
+/* header */
+body::before{content:"";position:absolute;inset:0 0 auto;height:76px;background:var(--mint);z-index:-1}
+.head{display:flex;justify-content:space-between;align-items:center;height:76px;background:var(--mint)}
+.mark{font:700 24px/1 var(--fig);text-decoration:none;white-space:nowrap;padding:10px 0}
+.mark span{border-bottom:5px double;padding-bottom:1px}
+.head nav{display:flex;gap:clamp(14px,2.4vw,34px);font-weight:600;font-size:16px}
+.head nav a{text-decoration:none;padding:12px 0}
+.head nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+
+/* the price path */
+.stage{--cap:clamp(84px,14.5vw,208px);--fs:min(var(--cap),calc(100cqw/var(--n)/(var(--c)*.545 + .1)));
+display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative}
+.claim,.story{container-type:inline-size}
+.col{display:grid;grid-template-rows:auto 1fr;min-width:0}
+.top{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:var(--h);position:relative}
+.price{font:600 var(--fs)/.86 var(--fig);letter-spacing:-.025em;white-space:nowrap;padding-bottom:.13em;align-self:flex-start}
+.step{display:block;height:calc(var(--p)*var(--u))}
+.up .step{background:var(--blue)}
+.other .step{border:2px solid var(--ink);border-bottom:0}
+.fin .price{border-bottom:5px double;padding-bottom:.06em;margin-bottom:.14em}
+.stage::before{content:"";position:absolute;left:-50vw;right:-50vw;top:var(--h);height:11px;border:solid var(--ink);border-width:4px 0;z-index:1}
+.down .step{position:absolute;top:calc(100% + 11px);left:0;right:0;background:var(--ink)}
+.when{padding:calc(23px + var(--dip)*var(--u)) 8px 0 0;font-size:16px;line-height:1.3;color:var(--ink2);overflow-wrap:break-word;hyphens:manual}
+.when b{display:block;color:var(--ink);font-weight:700}
+.claim .stage{--h:calc(26*var(--u) + var(--cap)*.92)}
+
+/* the game */
+.play{background:var(--mint);padding:clamp(6px,1vw,14px) 0 clamp(36px,3.4vw,52px);overflow-x:clip}
+.ask{display:flex;justify-content:space-between;align-items:flex-start;gap:20px 48px}
+.ask h1{max-width:20em}
+.sets{display:flex;flex:none;gap:22px;padding-top:6px}
+.sets button{font:600 16px/1.3 var(--text);color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:12px 0 9px;cursor:pointer;white-space:nowrap}
+.sets button:hover{color:var(--ink)}
+.sets [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.note{margin-top:14px;font-weight:600}
+.offer{display:grid;grid-template-columns:1fr 1fr;row-gap:4px;margin-top:clamp(18px,1.7vw,26px)}
+.offer h3{font-size:clamp(18px,1.6vw,22px);overflow-wrap:break-word}
+.offer h3 span{font-weight:400}
+.offer .say{font-size:clamp(18px,1.6vw,22px);line-height:1.4;grid-row:span 2}
+.offer .date{color:var(--ink2);font-size:16px}
+.verdict{font-weight:700;font-size:20px;line-height:1.3;margin-bottom:4px}
+.src{font-size:15px;color:var(--ink2);margin-top:8px}
+.ans{max-width:62ch}
+
+/* without JavaScript: all the offers in a list, each with a "Show what happened" switch */
+.claim+.claim,.set+.set{margin-top:64px}
+.reveal summary{font-weight:700;margin-top:20px;padding:12px 0}
+.claim .ans{margin-top:16px}
+html:not(.js) .claim:not(:has(.reveal[open])) :is(.later,.ans){visibility:hidden}
+html:not(.js) .claim:not(:has(.reveal[open])) .ans{display:none}
+.js .reveal,.js .set,.js .claim{display:none}
+.js .set.on,.js .claim.on{display:block}
+.js .claim+.claim,.js .set+.set{margin-top:0}
+.js .claim:not(.open) .later,.js .claim:not(.open) .ans{display:none}
+.js .claim:not(.open) .stage{--fs:min(var(--cap),calc(100cqw/(var(--c)*.545 + .1)));grid-template-columns:1fr}
+.js .play .wrap{position:relative}
+
+.controls{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;align-items:start}
+.guess,.after{grid-column:1;grid-row:1}
+.guess p:first-child{font-weight:700;font-size:20px;margin-bottom:12px}
+.two{display:flex;gap:12px}
+.btn{font:700 18px/1.2 var(--text);min-height:58px;padding:14px 24px;border:3px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);cursor:pointer;transition:background .12s,color .12s,translate .12s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn:active{translate:0 2px}
+.btn.more,.btn.next{background:var(--ink);color:#fff}
+.btn.more:hover,.btn.next:hover{background:var(--blue);border-color:var(--blue)}
+.keys{font-size:15px;color:var(--ink2);margin-top:10px}
+.after{display:flex;gap:12px;flex-wrap:wrap}
+.score{grid-column:2;grid-row:1;padding-top:2px}
+.you{font-size:17px;min-height:1.5em}
+.tally{display:flex;gap:6px;margin-top:12px;align-items:flex-end;height:26px}
+.tally i{flex:0 1 26px;height:9px;border:solid var(--ink);border-width:3px 0;opacity:.32}
+.tally i.seen{opacity:1}
+.tally i.up{border-color:var(--blue);translate:0 -13px}
+.score .ans{display:block!important;margin-bottom:16px}
+.done{padding:clamp(24px,5vw,70px) 0 8px}
+.big{font:600 clamp(64px,13vw,190px)/.95 var(--fig);letter-spacing:-.025em;border-bottom:15px double;padding-bottom:.06em}
+.told{font-size:clamp(18px,1.7vw,23px);line-height:1.4;max-width:44em;margin-top:22px}
+
+@media (prefers-reduced-motion:no-preference){
+.js .claim.open .step{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc((var(--i) - 1)*.16s)}
+.js .claim.open .later :is(.price),.js .claim.open .later .when{animation:show .3s ease-out both;animation-delay:calc((var(--i) - 1)*.16s)}
+}
+@keyframes rise{from{height:0}}
+@keyframes show{from{opacity:0}}
+
+/* sections */
+section:not(.play){padding:var(--gap) 0}
+.split{display:grid;grid-template-columns:1fr 1fr;row-gap:24px;align-items:start}
+:is(.split,.tell,.offer,.controls)>:first-child{padding-right:40px}
+.text p+p,.text h2+p{margin-top:18px}
+.text p,.lede p{max-width:60ch}
+figcaption,caption,.key{font-size:16px;line-height:1.45;text-align:left}
+details summary{cursor:pointer;font-weight:700;padding:12px 0}
+details summary:hover{text-decoration:underline;text-underline-offset:3px}
+
+.finding{background:var(--blue);color:#fff}
+.finding :focus-visible{outline-color:#fff}
+.finding h2{font-size:clamp(38px,6.6vw,96px)}
+.lede{margin-top:24px;font-size:clamp(18px,1.7vw,23px);line-height:1.45}
+.lede p{max-width:66ch}
+.finding figure{margin-top:clamp(36px,4.5vw,64px)}
+.marks{margin-top:26px;display:grid;gap:clamp(26px,3vw,40px)}
+.yr p{font-size:17px;margin-bottom:24px}
+.yr p b{font:600 24px/1 var(--fig);margin:0 8px 0 2px}
+.row{display:grid;grid-template-columns:repeat(42,minmax(0,1fr));column-gap:clamp(2px,.5vw,8px)}
+.row i{height:clamp(10px,1.25vw,18px);border:solid var(--pale);border-width:clamp(3px,.42vw,6px) 0}
+.row i.up{border-color:#fff;translate:0 -15px}
+.foot{margin-top:clamp(28px,3vw,44px);max-width:66ch}
+
+.ways{border-collapse:collapse;width:100%}
+.ways caption{padding-bottom:16px;color:var(--soft)}
+.ways th{font-weight:600;text-align:left;width:44%;padding:9px 16px 9px 0;vertical-align:top}
+.ways small{display:block;font-weight:400}
+.ways td{padding:9px 0;vertical-align:top}
+.ways tr+tr>*{border-top:1px solid var(--rule)}
+.plot span{display:block;position:relative;height:24px}
+.plot .band{position:absolute;top:11px;height:3px;background:var(--pale)}
+.plot .dot{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff}
+.ways .val{width:118px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ways .main th,.ways .main .val{font-size:19px;font-weight:700}
+
+.versus,.size{padding-top:0!important}
+.bar+.bar{margin-top:24px}
+.bar p:first-child{font-weight:600}
+.track{height:24px;background:var(--track);margin:8px 0}
+.track i{display:block;height:100%;background:var(--blue)}
+.bar b{font:600 30px/1.1 var(--fig);margin-right:8px}
+.bars .small{margin-top:20px}
+.bars details{margin-top:12px}
+
+.data{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+.data th,.data td{text-align:left;vertical-align:top;padding:10px 20px 10px 0;border-top:1px solid var(--rule)}
+.data thead th{border-top:0;font-size:15px;color:var(--soft);font-weight:600}
+.data tbody th{font-weight:600}
+.data small{display:block;font-weight:400}
+.scroll{overflow-x:auto}
+.scroll .data{min-width:860px}
+.why{max-width:24em}
+
+.size figure{margin-top:48px}
+.steps{--u:clamp(7px,.95vw,13px);position:relative;display:flex;gap:2px;align-items:flex-end;height:calc(25*var(--u) + 40px);margin-top:12px;border-bottom:11px double var(--ink)}
+.steps i{flex:1;height:100%;display:flex;align-items:flex-end}
+.steps i::before{content:"";flex:1;height:calc(var(--p)*var(--u));background:var(--blue)}
+.steps i.hot::before{background:var(--ink)}
+.steps .ref{position:absolute;left:0;right:0;bottom:calc(var(--p)*var(--u));border-top:2px dashed var(--soft);pointer-events:none}
+.steps .hi{position:absolute;right:0;top:4px;font-weight:700;pointer-events:none}
+.tip{margin-top:14px;min-height:3em;font-size:16px}
+.before{margin-top:48px;padding-top:28px;border-top:1px solid var(--rule)}
+.before li{display:grid;grid-template-columns:72px 1fr;align-items:baseline;padding:4px 0}
+.before li b{font:600 42px/1.1 var(--fig)}
+.before .small{margin-top:14px;max-width:60ch}
+
+.stories{background:var(--mint);overflow-x:clip}
+.stories .key{align-self:end;color:var(--ink2);max-width:58ch}
+.story{margin-top:clamp(56px,7vw,100px)}
+.tell{display:grid;grid-template-columns:1fr 1fr;row-gap:8px}
+.tell h3{font-size:22px;grid-row:1/span 3}
+.tell p{max-width:66ch}
+.story .stage{--cap:clamp(40px,7.4vw,108px);--h:calc(var(--max)*var(--u) + var(--cap)*1.05);margin-top:20px}
+.story .src{margin-top:0}
+
+.limits .split{margin-top:36px;padding-top:28px;border-top:1px solid var(--rule)}
+.limits li,.limits p{max-width:68ch}
+.limits li+li,.limits p+p,.limits ul+p{margin-top:12px}
+.limits h2+.split{margin-top:44px}
+.all{margin-top:36px;padding-top:16px;border-top:1px solid var(--rule)}
+.all .small{max-width:68ch;margin-bottom:14px}
+footer{background:var(--ink);color:#e6efe9;padding:44px 0 52px;font-size:16px}
+footer p{max-width:86ch}
+footer p+p{margin-top:12px}
+footer :focus-visible{outline-color:#fff}
+
+@media (min-width:900px){.play,.stories{--u:6.3px}}
+@media (max-width:899px){
+.ask{flex-direction:column}
+.split,.offer,.tell{grid-template-columns:minmax(0,1fr)}
+.offer .say{grid-row:auto}
+.offer .date{grid-row:2}
+.tell h3{grid-row:auto}
+.controls{grid-template-columns:minmax(0,1fr)}
+:is(.split,.tell,.offer,.controls)>:first-child{padding-right:0}
+.guess,.after,.score{grid-column:1;grid-row:auto}
+.score{margin-top:18px}
+.when{font-size:15px}
+}
+@media (max-width:599px){
+.play,.stories{--u:4.4px}
+.head{height:60px}.head nav{gap:16px;font-size:15px}.head nav a:last-child{display:none}.mark{font-size:20px}
+body::before{height:60px}
+.sets{gap:20px;padding-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .btn{padding:12px 8px;font-size:17px}
+.after .btn{flex:1 1 100%}
+.ask{gap:8px}
+.offer{margin-top:14px}
+.keys{display:none}
+.ways th{width:auto}
+.plot,.wide{display:none}
+.stage{column-gap:0}
+.stage[style*="--n:4"] .when,.stage[style*="--n:8"] .when{font-size:13px;padding-right:4px}
+/* eight steps do not fit a phone in one row, so they run on to a second one with its own double line */
+.stage[style*="--n:8"]{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px;--fs:calc(25cqw/(var(--c)*.545 + .3))}
+.stage[style*="--n:8"]::before{display:none}
+.stage[style*="--n:8"] .col{position:relative}
+.stage[style*="--n:8"] .col:nth-child(4n+1)::before{content:"";position:absolute;left:-50vw;width:200vw;top:var(--h);height:11px;border:solid var(--ink);border-width:4px 0;z-index:1}
+}
+@media (max-width:374px){.head nav{gap:12px;font-size:14px}.mark{font-size:18px}.two .btn{font-size:15px;padding:12px 4px}}
+@media (forced-colors:active){.step,.track i,.plot .dot,.plot .band,.steps i{forced-color-adjust:none}}

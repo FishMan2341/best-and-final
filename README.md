@@ -20,6 +20,7 @@ An audit then found that both forecast tests had passed with a leak. Corrected, 
 - [posttest/](posttest): everything computed after the test, with its code
 - [game/](game): 39 checked claims for a guessing game, in our own words
 - [web/](web): the numbers for a site, with a guide to each field
+- [site/](site): the page itself, built from `web/` by [sitegen/](sitegen)
 - [DATA_TERMS.md](DATA_TERMS.md): where the filings came from and what may be published
 
 ## Run it
