@@ -201,38 +201,110 @@ def _struct(b, i):
             raise ValueError(f"thrift type {t}")
 
 
-def texts(rf, md, g, wanted, step=400000):
-    """Stream the text dictionary page of row group `g`; yield (accession, bytes) for wanted filings."""
-    rg = md.row_group(g)
-    col = next(rg.column(j) for j in range(rg.num_columns) if rg.column(j).path_in_schema == "parsed_md")
-    a, b = crange(col)
-    left, pos, buf, out, p, dc = set(wanted), a, b"", bytearray(), 0, None
-    end = b
+MAGIC = b"\x28\xb5\x2f\xfd"  # start of a zstd frame
+
+
+def _values(page):
+    """Byte-array values of one decompressed plain data page. Version 1 pages start with levels, version 2 do not."""
+    for p in (0, 4 + int.from_bytes(page[:4], "little")):
+        out = []
+        while p + 4 <= len(page):
+            n = int.from_bytes(page[p : p + 4], "little")
+            out.append(page[p + 4 : p + 4 + n])
+            p += 4 + n
+        if p == len(page):
+            return out
+    return []
+
+
+def _from_dictionary(rf, a, b, wanted, step=400000):
+    """Stream the dictionary page from its start until every wanted filing has been seen."""
+    left, pos, out, p, dc, end = set(wanted), a, bytearray(), 0, None, b
     while left:
-        if p + 4 <= len(out):
-            n = int.from_bytes(out[p : p + 4], "little")
-            if p + 4 + n <= len(out):
-                v = bytes(out[p + 4 : p + 4 + n])
-                p += 4 + n
-                hit = next((x for x in left if x.encode() in v[:600]), None)
-                if hit:
-                    left.discard(hit)
-                    yield hit, v
-                if p > 5e7:
-                    del out[:p]
-                    p = 0
-                continue
+        n = int.from_bytes(out[p : p + 4], "little") if p + 4 <= len(out) else None
+        if n is not None and p + 4 + n <= len(out):
+            v = bytes(out[p + 4 : p + 4 + n])
+            p += 4 + n
+            hit = next((x for x in left if x.encode() in v[:600]), None)
+            if hit:
+                left.discard(hit)
+                yield hit, v
+            if p > 5e7:
+                del out[:p]
+                p = 0
+            continue
         if pos >= end:
             return
-        n = min(end, pos + step)
-        buf = rf.get(pos, n)
-        pos = n
+        stop = min(end, pos + step)
+        buf = rf.get(pos, stop)
+        pos = stop
         if dc is None:
             h, j = _struct(buf, 0)
             end = a + j + h[3]
             dc = zstandard.ZstdDecompressor().decompressobj()
             buf = buf[j : j + h[3]]
-        out += dc.decompress(buf[: max(0, len(buf) - max(0, pos - end))])
+        out += dc.decompress(buf)
+
+
+def _scan_plain(buf, wanted):
+    """Find wanted filings in raw bytes holding whole or cut plain pages."""
+    i = buf.find(MAGIC)
+    while i >= 0:
+        try:
+            page = zstandard.ZstdDecompressor().decompressobj().decompress(buf[i:])
+        except zstandard.ZstdError:
+            page = b""
+        for x in wanted if page else ():
+            if x.encode() in page:
+                for v in _values(page):
+                    if x.encode() in v[:600]:
+                        yield x, v
+        i = buf.find(MAGIC, i + 4)
+
+
+def texts(rf, md, g, ids, sizes, wanted, window=700000):
+    """Yield (accession, bytes) for wanted filings in row group `g`.
+
+    Early rows of the text column sit in one dictionary page, later rows in plain pages. `ids` and `sizes` (characters)
+    say where each filing should be, so plain pages are reached with a small window that widens if it misses.
+    """
+    rg = md.row_group(g)
+    col = next(rg.column(j) for j in range(rg.num_columns) if rg.column(j).path_in_schema == "parsed_md")
+    a, b = crange(col)
+    row = {x: next(i for i, s in enumerate(ids) if x in s) for x in wanted}
+    head = rf.get(col.data_page_offset, min(b, col.data_page_offset + 40000))
+    i = n_dict = 0
+    while col.data_page_offset + i < b:  # index pages, then the first plain page
+        h, j = _struct(head, i)
+        v2 = 8 in h
+        if (h[8][4] if v2 else h[5][2]) == 0:
+            break
+        n_dict += h[8 if v2 else 5][1]
+        i = j + h[3]
+    plain = col.data_page_offset + i
+    early = {x for x in wanted if row[x] < n_dict}
+    if early:
+        yield from _from_dictionary(rf, a, b, early)
+    total = sum(sizes[n_dict:]) or 1
+    for x in wanted - early:
+        c0 = plain + (b - plain) * sum(sizes[n_dict : row[x]]) / total
+        c1 = c0 + (b - plain) * sizes[row[x]] / total
+        w, have = window, None
+        while True:
+            lo, hi = int(max(plain, c0 - w)), int(min(b, c1 + w))
+            if have is None:
+                buf = rf.get(lo, hi)
+            else:
+                buf = (rf.get(lo, have[0]) if lo < have[0] else b"") + buf
+                buf += rf.get(have[1], hi) if hi > have[1] else b""
+            have = lo, hi
+            v = next((v for k, v in _scan_plain(buf, {x}) if len(v) > 0.9 * sizes[row[x]]), None)
+            if v is not None:
+                yield x, v
+                break
+            if lo == plain and hi == b:
+                break
+            w *= 3
 
 
 def acquire(lock, name):
@@ -283,9 +355,10 @@ def run(deals, out, cache, cap_mb, lock, seed=5):
                 )
                 if s is not None and s.has_min_max and not any(s.min <= c <= s.max for c in X.cik10):
                     continue
-                ids = read_small(rf, md, g, ["file_stem"])["file_stem"].to_pylist()
+                small = read_small(rf, md, g, ["file_stem", "char_count"])
+                ids, sizes = small["file_stem"].to_pylist(), small["char_count"].to_pylist()
                 want = {a for a in left if any(a in i for i in ids)}
-                for acc, v in texts(rf, md, g, want) if want else ():
+                for acc, v in texts(rf, md, g, ids, sizes, want) if want else ():
                     tmp = os.path.join(cache, acc + ".tmp")
                     with gzip.open(tmp, "wb", 6) as f:
                         f.write(v)
