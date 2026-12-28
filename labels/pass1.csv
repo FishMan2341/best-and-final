@@ -1,0 +1,486 @@
+card,id,verdict,kind,price,who_and_tags
+0,6c818fee,G,REF,23.15,Sponsor A ceiling
+1,c01c052d,H,,,
+2,2909fff3,G,BF,63.50,Novo
+3,41301942,G,REF,52,Amgen
+4,50ccbacc,H,,,
+5,d2ee3c9b,N,,,
+6,963463a1,G,BF,?,Party E
+7,62b31db3,N,,,
+8,5aa5826c,G,BF,103.51,Vista/Elliott
+9,f7dfe7e4,G,BF,?,Vista solicited
+10,53bfabef,N,,,
+11,23679e95,G,BF,?,Sixth Street
+12,e8f30bed,G,BF,460,Nordson
+13,9ed2a966,G,BF,?,Oracle
+14,13bfd6a0,N,,,
+15,ca13eda6,H,,,
+16,d16641b5,N,,,
+17,df2cb8bb,G,BF,30,Apollo
+18,fdadead1,G,BF,66,Thoma Bravo
+19,c548a402,N,,,
+20,5b5bbce1,N,,,
+21,415a6563,N,,,
+22,e667e9b7,G,BF,?,Cegeka solicited
+23,7cfbe686,G,BF,32.50,Parent
+24,c9aab88f,N,,,
+25,1cc4b6dc,G,BF,?,Nautic
+26,cb90985a,N,,,
+27,cc3b77c9,G,BF,8,Nautic
+28,e030a09b,G,REF,8.25,Party A
+29,ce5558f6,N,,,
+30,f785f155,N,,,
+31,72c7dcf0,N,,,
+32,14b02563,H,,,
+33,28ebf8e9,G,BF,30,Apollo
+34,77348dc3,N,,,
+35,b91ae0d2,N,,,
+36,80be3743,G,BF,10,Catterton
+37,39000ddb,G,BF,?,Musk
+38,d6b78d4e,N,,,
+39,c2bd02c3,N,,,
+40,2ef450ce,N,,,
+41,38d52915,G,REF,64,CPP/GIP
+42,2a371a0f,G,BF,4.40,Apax
+43,25d0808c,G,BF,34.25,DigitalBridge/IFM
+44,c0aed809,G,REF,0.71,Glaser
+45,e524ef42,G,REF,4.25,Apax
+46,015937fb,N,,,
+47,f4a52f7a,G,REF,?,Walmart
+48,48b5a572,G,BF,7.15,Parent solicited
+49,63c168a4,N,,,
+50,6440b885,G,REF,?,Company B
+51,50ce7c5c,N,,,
+52,4bbb9632,G,BF,33.50,ArchiMed
+53,00127d5b,G,BF,54.20,Musk
+54,a5f0199b,N,,,
+55,aa66ac9c,N,,,
+56,79e4bf7b,G,BF,3.10,Cadent
+57,a1caba4d,G,BF,?,Consortium
+58,22d02f30,G,BF,?,Vista
+59,2a57932a,N,,,
+60,4a46e7de,N,,,
+61,0bef7f47,G,REF,?,Party Y
+62,228b965f,N,,,
+63,6c29c961,N,,,
+64,fcedf861,N,,,
+65,1bf5c261,N,,,
+66,3529d612,N,,,
+67,1499ad1b,X,,,not-per-share
+68,db5efa1a,G,REF,?,Party A
+69,33363ab2,G,BF,4,Charlesbank
+70,2f09bb64,G,BF,8.75,Company B
+71,a756d10e,G,BF,24.50,Bain
+72,ebf8f96f,N,,,
+73,372907ed,G,BF,?,Vista/Elliott
+74,e51b0da2,N,,,
+75,59dc296c,G,BF,?,Regeneron
+76,fea7d4e3,G,BF,113,Siemens
+77,74defc0e,G,BF,30,Apollo
+78,8189588e,N,,,
+79,2445ee42,H,,,
+80,592219b3,N,,,
+81,47bd36e6,N,,,
+82,a19e17f1,N,,,
+83,7a7730fc,X,,,segment
+84,601c4d23,G,BF,39.12,Blackstone
+85,fb15b15e,G,BF,37.50,Darden
+86,0c2aa187,N,,,
+87,b95d01f5,D,,,
+88,67bec1cd,N,,,
+89,36681d32,N,,,
+90,f6b96731,G,BF,12.85,Callodine
+91,cbe625a2,N,,,
+92,cbe96746,H,,,
+93,8a9263d6,H,,,
+94,8f726d46,N,,,
+95,e152bf9d,N,,,
+96,90c3c34a,G,REF,5,Party B
+97,34d5e44b,G,BF,?,Sanofi
+98,f14f3dbd,N,,,
+99,b8248dd5,G,BF,?,Party D
+100,e954f5c4,G,BF,26.52,Parent
+101,7055f698,G,BF,0.70,Glaser
+102,05a87eed,G,REF,28,Sponsor C ceiling
+103,959537d7,G,BF,32.50,Parent
+104,9025a285,H,,,
+105,d6f44139,N,,,
+106,b07eac99,G,BF,7.60,Sycamore
+107,f218a92b,G,REF,7.50,Party B ceiling
+108,ac786eac,G,BF,17.90,NAVER
+109,efd56b33,G,REF,32.50,Bidder A
+110,7e8e7fc6,N,,,
+111,8eb91f45,N,,,
+112,8493f7f4,G,REF,8.25,Party A
+113,0b63e837,G,BF,?,Sponsor Stockholders
+114,5926d704,N,,,
+115,9fae9ab7,N,,,
+116,7ec69407,G,REF,?,Party A
+117,b13a65eb,G,BF,4.65,Searchlight
+118,e95a256a,N,,,
+119,35b79a77,N,,,
+120,f2f4ee7c,N,,,
+121,c387d967,N,,,
+122,77f1f408,G,BF,86.50,Lone Star
+123,24b90fcd,G,BF,?,Consortium
+124,641cbb17,N,,,
+125,8b56d727,G,REF,10.50,Financial Sponsor D
+126,ed2f19fb,N,,,
+127,be1f275d,N,,,
+128,d90bae62,G,REF,110,Vista/Elliott
+129,547b9e78,N,,,
+130,3ea4d50d,H,,,
+131,e112bce9,N,,,
+132,c809615a,N,,,
+133,301e6a90,G,BF,28.60,Thoma Bravo
+134,b487f164,G,REF,16,Party L ceiling
+135,93df02bb,G,BF,39.12,Blackstone
+136,2ed1dc29,G,REF,8,Nautic
+137,9635ce2c,N,,,
+138,663edb86,N,,,
+139,16a22824,N,,,
+140,240702e3,N,,,
+141,67b14718,N,,,
+142,92348d42,G,BF,1.50,Parent
+143,1e35c01e,N,,,
+144,f9f6f26c,N,,,
+145,efdc6216,N,,,
+146,c287faf1,N,,,
+147,75511144,G,REF,9.40,Company A
+148,e54a4ad9,G,REF,17.80,NAVER
+149,866fd4f7,G,BF,63.50,Novo
+150,3766e8d9,N,,,
+151,475c0876,G,BF,61,Acerinox
+152,fe935ab7,G,BF,8.75,Aurora
+153,ad2b2d9d,G,BF,61,Acerinox
+154,c1cf46f1,N,,,
+155,6b773a8b,N,,,
+156,fed03d91,H,,,
+157,bfe574fc,N,,,
+158,e9c945c4,G,BF,23.25,Thoma Bravo
+159,c73873d4,G,BF,12.51,Parent
+159,c73873d4,G,BF,12.35,Party A
+160,c3c4bd1e,G,REF,460,Nordson
+161,55d10943,N,,,
+162,7a71a52c,N,,,
+163,e2378a14,N,,,
+164,fe6b0610,N,,,
+165,b166a18f,N,,,
+166,0a814a5a,N,,,
+167,d515263b,N,,,
+168,9d04f7eb,N,,,
+169,96763b80,X,,,asset-bid
+170,da359ec5,N,,,
+171,ca54d28a,G,BF,7.00,Party J solicited
+172,4cedb062,G,BF,32.25,GIC/Oak Street
+173,b8bb7c90,N,,,
+174,cba91686,G,BF,4.00,Regeneron cvr
+175,7fca1a17,N,,,
+176,b0061427,N,,,
+177,06a1f2d8,N,,,
+178,eb00777f,N,,,
+179,4047632e,X,,,aggregate
+180,3ac87c21,G,REF,188,Blackstone
+181,8880786a,G,BF,65.25,Thoma Bravo
+182,b565b543,N,,,
+183,cd8775a9,N,,,
+184,c8d6c30e,N,,,
+185,6c67c7b4,G,BF,80,Permira
+186,5ee72c43,N,,,
+187,1763c851,G,BF,45.50,JFLCO
+188,222f4629,N,,,
+189,435cc718,N,,,
+190,7bd24744,G,BF,23.50,SCR
+191,c55907fb,N,,,
+192,94eb6b74,H,,,
+193,e3990ec1,X,,,aggregate
+194,aa7e85bd,N,,,
+195,9a64baa6,N,,,
+196,e40039b3,N,,,
+197,1408232c,H,,,
+198,4ac5ee2d,H,,,
+199,4e4d0c67,N,,,
+200,c48871f1,G,BF,4.00,Neptune
+201,6898e2b7,N,,,
+202,e031b669,G,REF,71,Boston Scientific
+203,02c4ba1d,N,,,
+204,a67bf923,H,,,
+205,c12d559e,G,REF,?,Parent
+206,cd5a27d2,G,REF,40,Sponsor A ceiling
+207,94406138,D,,,
+208,f9b41843,N,,,
+209,6bca6e8c,G,REF,34,buyer consortium
+210,11a6542c,G,BF,15,LG Chem
+211,da132879,G,BF,?,Musk
+212,8333b8d8,H,,,
+213,bc69ad3f,G,BF,1.25,Parent
+214,a035e589,G,BF,10.25,Nautic
+215,eb4dc589,G,BF,37.50,Darden
+216,b905147b,N,,,
+217,ce4ce230,N,,,
+218,eca15868,N,,,
+219,a7e26f16,H,,,
+220,f6c262a5,G,BF,?,Bain
+221,f163f63c,N,,,
+222,d2440fc7,G,BF,3.21,Cadent
+223,3f2b6d01,H,,,
+224,0467bf03,N,,,
+225,b5d39eee,N,,,
+226,0f590623,N,,,
+227,ff5dfc24,N,,,
+228,a5d9b6ba,N,,,
+229,76b01cef,N,,,
+230,6ee72bf7,G,REF,14,Callodine
+231,41282f98,N,,,
+232,df84a98c,N,,,
+233,b6627dc5,G,BF,63.15,Bain
+234,08fcf2a9,N,,,
+235,569854e2,H,,,
+236,1b78f3ad,G,BF,22,SCR
+237,a5857531,H,,,
+238,5c04f67c,N,,,
+239,20a35a7c,G,REF,278,Company B ceiling
+240,8771dd36,N,,,
+241,dc82fdf8,G,REF,?,CommerceHub
+242,92cea25b,D,,,
+243,8bd3d347,G,BF,?,Musk
+244,186461af,G,REF,?,Party F range
+245,57222286,G,BF,?,Lilly
+246,eace40fb,N,,,
+247,feafd3f0,N,,,
+248,6e3840c5,G,BF,1.50,TCG
+249,399744b6,N,,,
+250,53016d26,G,REF,65,Financial Sponsor A ceiling
+251,c9973963,N,,,
+252,9ea76b04,N,,,
+253,4f4bff49,G,BF,32,Strategic Party A
+254,5a9982b7,G,REF,32,Party D range
+255,e3e73e42,G,REF,16.33,Parent
+256,3c115e5a,N,,,
+257,36485674,G,REF,18.50,Patient Square
+258,cb9fde71,G,BF,31,Bansk
+259,d75eb6cd,G,BF,11,Maxwell
+260,cdbee189,D,,,
+261,7997e532,H,,,
+262,61969ed4,D,,,
+263,af9a3d57,N,,,
+264,09cc0db9,N,,,
+265,8f12fb8c,N,,,
+266,9763a53a,G,REF,8,Nautic
+267,232655c0,N,,,
+268,e49b2e04,D,,,
+269,bf517632,G,REF,1.45,TCG
+270,cd663ee2,N,,,
+271,533aeabd,G,BF,4.25,Apax
+272,b473bdcc,N,,,
+273,2bf907c9,G,REF,1.30,SoftBank
+274,3a95a1a6,H,,,
+275,7aba4fb3,X,,,mixed
+276,641fbf21,N,,,
+277,11847331,G,REF,275,Company B
+278,4221cc20,G,REF,8,Nautic
+279,f1f7edc8,N,,,
+280,eafd10e5,G,BF,65.25,Thoma Bravo
+281,ba08f41b,N,,,
+282,d8948a64,N,,,
+283,1715a521,N,,,
+284,4847a5ce,N,,,
+285,c91e2681,N,,,
+286,6ad64e1d,G,REF,?,buyer consortium soft
+287,fbae694d,N,,,
+288,6161aacb,N,,,
+289,7abc1dfe,G,REF,?,SER
+290,65633794,G,REF,2.25,Party B
+291,b184f26e,G,REF,?,Party A soft
+292,cb56751e,G,BF,62,Parent
+293,eb83e787,N,,,
+294,9801d1fd,N,,,
+295,4b5f204c,G,REF,?,Sponsor B
+296,6f906d33,G,BF,61,Acerinox
+297,14be943d,D,,,
+298,24be18a7,G,BF,48.25,Clearlake/Insight
+299,64dd2011,G,BF,4.65,Searchlight
+300,679eaccb,N,,,
+301,f4057b14,N,,,
+302,51c34d51,N,,,
+303,9b894aa0,G,BF,?,Paper Excellence cvr
+304,04127b1e,N,,,
+305,e87fbd5e,N,,,
+306,61468dd8,G,BF,?,Blackstone
+307,6a7baa4c,G,BF,23,SCR
+308,07ff345a,N,,,
+309,f745a800,N,,,
+310,41729c3d,G,BF,?,ArchiMed
+311,fd0d5a93,G,BF,?,Catterton
+312,a9565ff9,N,,,
+313,2fb552ab,N,,,
+314,46378de2,G,REF,65.25,Financial Sponsor F ceiling
+315,13284f96,N,,,
+316,570bd43c,N,,,
+317,c4dd2c37,G,BF,?,HP
+318,ed45e234,G,BF,64,CPP/GIP
+319,462e53fc,H,,,
+320,fc12af9d,G,BF,22.80,Bain
+321,094c2018,N,,,
+322,a523848d,G,BF,8,Blackstone
+323,717eba8f,N,,,
+324,b45d05f6,G,BF,17.35,Silver Lake
+325,d654c304,G,BF,9.55,Parent
+326,747d73a1,G,BF,4.65,Searchlight
+327,ca69f224,N,,,
+328,4b209fbe,G,BF,?,Bain
+329,b98f625d,H,,,
+330,f22233d0,G,BF,11,Maxwell
+331,c79731cf,H,,,
+332,c2bc01ad,N,,,
+333,1478ab20,N,,,
+334,aed3f4f9,G,BF,66,Thoma Bravo
+335,2663c45c,G,BF,?,AbbVie cvr
+336,321e3f9e,N,,,
+337,9b57e991,N,,,
+338,2cdb42c7,G,REF,?,TCG
+339,78ddb653,G,BF,380,Parent cvr
+340,5a5aa3b9,G,BF,10.50,Cegeka
+341,fe58ced8,N,,,
+342,a1d7c567,N,,,
+343,b0e745de,G,REF,4.25,Apax
+344,7ab2e6f1,G,REF,?,GTCR soft
+345,2fb6e311,N,,,
+346,4c0e43a7,N,,,
+347,5d7d1e53,N,,,
+348,e5c3a949,N,,,
+349,270c4ef1,X,,,mixed
+350,a989c2fa,G,BF,18.15,Silver Lake
+351,aaf308bb,N,,,
+352,97292c55,G,BF,4.45,Bending Spoons
+353,fa782927,X,,,aggregate
+354,bee8228e,G,BF,?,Almaviva
+355,cd0666bb,N,,,
+356,422e656f,N,,,
+357,4476b20b,N,,,
+358,22d2118a,G,REF,?,Party A
+359,8096dad9,X,,,aggregate
+360,ffafbbd1,G,BF,66,Thoma Bravo
+361,c9a57f4b,G,BF,76,Parent
+362,e230b705,X,,,segment
+363,985e0fc3,N,,,
+364,ed2ed9c3,G,BF,32.50,Stone Point
+365,0acc6982,N,,,
+366,6e367fa7,N,,,
+367,933401cd,G,REF,?,Darden
+368,fa84baa6,G,BF,?,Parent
+369,ea42f0a3,N,,,
+370,3b5071e6,N,,,
+371,32213193,G,BF,?,Blackstone
+372,d9b3bf1b,N,,,
+373,3d6041f5,G,BF,1.10,Parent
+374,657be610,N,,,
+375,d5718cf0,G,BF,56.50,Consortium
+376,e113aa6e,N,,,
+377,f7d86a80,N,,,
+378,6c35a74c,N,,,
+379,560b7382,G,BF,14.35,Sponsor Stockholders
+380,12197540,G,BF,15,Mizuho
+381,4e2741bd,G,BF,23,Vista
+382,65b78a28,G,REF,23.15,Sponsor A ceiling
+383,632da8a9,N,,,
+384,38cb2e43,N,,,
+385,d0bf772f,G,BF,?,United Therapeutics cvr
+386,50470273,G,REF,60,Financial Sponsor C ceiling
+387,0b9f3c52,G,REF,2.25,Party B
+388,22bff71b,N,,,
+389,2313ac70,G,REF,64,CPP/GIP
+390,6e78fb9f,G,BF,9.81,Balmoral
+391,e6e18dd5,G,BF,102.50,Consortium
+392,3349317e,N,,,
+393,175097ff,G,REF,16.50,Consortium A
+394,68738a97,D,,,
+395,cfb89d51,N,,,
+396,68b545af,N,,,
+397,e1d78c84,G,REF,30,B. Riley
+398,87202a82,G,BF,?,Almaviva
+399,535f29ae,G,REF,23.95,Thoma Bravo
+400,1a44bf9c,G,REF,30,Sponsor A ceiling
+401,96b16aaf,N,,,
+402,c5c456bf,G,BF,61,Acerinox
+403,6ebef926,G,BF,?,AstraZeneca cvr
+404,8c93fea8,G,BF,23.10,CommerceHub
+405,b827ef10,N,,,
+406,7700d535,N,,,
+407,cc51bd71,N,,,
+408,03ac3f82,N,,,
+409,2d454028,G,BF,23.50,SCR
+410,435f5a94,G,BF,62.50,Novo
+411,b494cfa9,N,,,
+412,7a74a56a,N,,,
+413,4a0dd3c2,N,,,
+414,4d32b152,N,,,
+415,1bd743b8,N,,,
+416,2e009694,N,,,
+417,02a2e790,G,REF,8,Nautic
+418,64dc4e25,G,REF,10,Sponsor C ceiling
+419,c3b88c79,G,REF,31,Party E ceiling
+420,5807e738,N,,,
+421,95bae8a7,G,BF,10.15,Sponsor C
+422,100189e7,N,,,
+423,5493870f,G,REF,14,Callodine
+424,d89f694e,N,,,
+425,83a7b01c,G,BF,10.25,Party E
+426,f341bc8a,N,,,
+427,79661f79,N,,,
+428,5cafa8bd,N,,,
+429,4deac274,N,,,
+430,f96013d2,N,,,
+431,1ba2debb,G,BF,11,Maxwell
+432,62f3c50d,N,,,
+433,2f01a1d1,N,,,
+434,5ba1f750,N,,,
+435,43ab8317,G,BF,36,Parent
+436,19be4269,G,REF,?,Party A soft
+437,80b5c8da,N,,,
+438,7a9f3cd4,G,BF,18.75,Patient Square
+439,e24e8016,G,BF,67,Sponsors
+440,63a5c54a,N,,,
+441,ef5e12e8,G,REF,34,buyer consortium
+442,57ae4c87,N,,,
+443,f6109950,D,,,
+444,e8353b33,N,,,
+445,e9fb8317,N,,,
+446,8e1c3b57,G,BF,45.50,JFLCO
+447,d23823e2,G,BF,?,Novartis cvr
+448,ace1a232,N,,,
+449,79bdbd15,N,,,
+450,4cc9230d,X,,,aggregate
+451,274a7a2f,N,,,
+452,1d7a69d1,G,BF,15,LG Chem
+453,4b40cf5d,N,,,
+454,91d4e0b0,N,,,
+455,934bca11,G,BF,32.50,Parent
+456,82364066,G,BF,10,Silver Lake/GIC
+457,2479ca66,N,,,
+458,13713491,N,,,
+459,aeadd548,G,REF,?,Party A/B
+460,c4601460,G,BF,31,Bansk
+461,34d42e87,N,,,
+462,e65e2966,G,BF,66,Thoma Bravo
+463,d9414180,N,,,
+464,e41b3882,N,,,
+465,af625e47,G,BF,12.50,Brightstar
+466,5f3a7cf7,N,,,
+467,98f4dc10,N,,,
+468,9b97ae5c,G,BF,65.25,Thoma Bravo
+469,37e3680a,G,BF,54.20,Musk
+470,89f5aa60,G,BF,62,Parent
+471,9fa7af64,N,,,
+472,beff8e24,G,BF,76,Parent
+473,dab8be6a,N,,,
+474,e8714aa3,G,BF,23.60,KKR
+475,9ac355c0,G,BF,?,Musk
+476,d396a487,G,BF,56.50,Consortium
+477,85240c8c,H,,,
+478,fd96c71c,G,BF,335,Parent
+479,49c61e47,N,,,
+480,d731367a,G,REF,37.50,Darden
+481,4935a238,G,BF,23.10,CommerceHub
+482,287c9df1,N,,,
+483,c0841cc9,G,BF,40,HP
